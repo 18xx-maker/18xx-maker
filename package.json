@@ -205,6 +205,10 @@
     "snap": {
       "grade": "stable",
       "confinement": "strict"
+    },
+    "flatpak": {
+      "runtimeVersion": "25.08",
+      "baseVersion": "25.08"
     }
   },
   "dependencies": {
