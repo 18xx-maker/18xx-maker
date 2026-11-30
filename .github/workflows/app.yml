@@ -11,8 +11,8 @@ on:
 name: App
 
 jobs:
-  app:
-    name: App
+  mac:
+    name: App mac
     if: github.event_name == 'push'
     runs-on: macos-latest
     permissions:
@@ -49,14 +49,15 @@ jobs:
         id: build
         run: |
           pnpm build:app
-          pnpm package:app
+          pnpm package:mac
+          FILES=$(find dist/app -maxdepth 1 -type f \( -name 'latest*' -o -name '18xx-maker*' \) | sort)
           {
             echo 'ARTIFACTS<<EOF'
-            ls dist/app/{latest,18xx-maker}*
+            echo "$FILES"
             echo EOF
           } >> "$GITHUB_OUTPUT"
           echo "### :electron: Created the following artifacts" >> $GITHUB_STEP_SUMMARY
-          basename -a dist/app/{latest,18xx-maker}* >> $GITHUB_STEP_SUMMARY
+          echo "$FILES" | xargs -n1 basename >> $GITHUB_STEP_SUMMARY
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           APPLE_ID: ${{ vars.APPLE_ID }}
@@ -72,9 +73,62 @@ jobs:
         with:
           subject-path: ${{ steps.build.outputs.ARTIFACTS }}
 
+  windows:
+    name: App windows
+    if: github.event_name == 'push'
+    runs-on: windows-latest
+    permissions:
+      contents: write
+      attestations: write
+      id-token: write
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: PNPM
+        uses: pnpm/action-setup@v6
+        with:
+          version: 9
+      - name: Node
+        uses: actions/setup-node@v7
+        with:
+          cache: "pnpm"
+          node-version: 24
+      - name: Dependencies
+        run: pnpm install
+      - name: Build
+        id: build
+        run: |
+          pnpm build:app
+          pnpm package:win
+          FILES=$(find dist/app -maxdepth 1 -type f \( -name 'latest*' -o -name '18xx-maker*' \) | sort)
+          {
+            echo 'ARTIFACTS<<EOF'
+            echo "$FILES"
+            echo EOF
+          } >> "$GITHUB_OUTPUT"
+          echo "### :electron: Created the following artifacts" >> $GITHUB_STEP_SUMMARY
+          echo "$FILES" | xargs -n1 basename >> $GITHUB_STEP_SUMMARY
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Upload
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload ${{ github.ref_name }} $(echo "${{ steps.build.outputs.ARTIFACTS }}" | xargs)
+      - name: Attest
+        uses: actions/attest@v4
+        with:
+          subject-path: ${{ steps.build.outputs.ARTIFACTS }}
+
   linux:
-    name: App Linux
+    name: App ${{ matrix.target }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [appimage, snap, flatpak]
     permissions:
       contents: write
       attestations: write
@@ -91,11 +145,14 @@ jobs:
         with:
           cache: "pnpm"
           node-version: 24
-      - name: Packagers
+      - name: Snapcraft
+        if: matrix.target == 'snap'
+        run: sudo snap install snapcraft --classic
+      - name: Flatpak
+        if: matrix.target == 'flatpak'
         run: |
           sudo apt-get update
           sudo apt-get install -y flatpak flatpak-builder
-          sudo snap install snapcraft --classic
           flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
           flatpak install --user -y flathub org.freedesktop.Platform//25.08 org.freedesktop.Sdk//25.08 org.electronjs.Electron2.BaseApp//25.08
@@ -105,14 +162,15 @@ jobs:
         id: build
         run: |
           pnpm build:app
-          pnpm package:linux
+          pnpm package:${{ matrix.target }}
+          FILES=$(find dist/app -maxdepth 1 -type f \( -name 'latest*' -o -name '18xx-maker*' \) | sort)
           {
             echo 'ARTIFACTS<<EOF'
-            ls dist/app/{latest,18xx-maker}*
+            echo "$FILES"
             echo EOF
           } >> "$GITHUB_OUTPUT"
           echo "### :electron: Created the following artifacts" >> $GITHUB_STEP_SUMMARY
-          basename -a dist/app/{latest,18xx-maker}* >> $GITHUB_STEP_SUMMARY
+          echo "$FILES" | xargs -n1 basename >> $GITHUB_STEP_SUMMARY
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           DEBUG: "@malept/flatpak-bundler"
@@ -130,6 +188,6 @@ jobs:
         if: github.event_name == 'pull_request'
         uses: actions/upload-artifact@v4
         with:
-          name: linux-app
+          name: linux-${{ matrix.target }}
           path: ${{ steps.build.outputs.ARTIFACTS }}
           retention-days: 3
