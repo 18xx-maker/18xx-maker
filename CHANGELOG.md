@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.0-beta.147](https://github.com/18xx-maker/18xx-maker/compare/v1.0.0-beta.146...v1.0.0-beta.147) (2026-11-30)
+
+
+### :octocat: Continuous Integration
+
+* **electron:** build each app package in its own parallel job ([#1118](https://github.com/18xx-maker/18xx-maker/issues/1118)) ([d1ddd57](https://github.com/18xx-maker/18xx-maker/commit/d1ddd57b11b76dbc0d6d54c902e908a8d4640516))
+
 ## [1.0.0-beta.146](https://github.com/18xx-maker/18xx-maker/compare/v1.0.0-beta.145...v1.0.0-beta.146) (2026-11-30)
 
 
