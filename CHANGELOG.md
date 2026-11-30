@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.0-beta.146](https://github.com/18xx-maker/18xx-maker/compare/v1.0.0-beta.145...v1.0.0-beta.146) (2026-11-30)
+
+
+### :tada: Features
+
+* **electron:** build snap and flatpak packages for linux x64 ([#1116](https://github.com/18xx-maker/18xx-maker/issues/1116)) ([a64d4aa](https://github.com/18xx-maker/18xx-maker/commit/a64d4aa331e5713ec855b24786a3b7792160e9dd))
+
 ## [1.0.0-beta.145](https://github.com/18xx-maker/18xx-maker/compare/v1.0.0-beta.144...v1.0.0-beta.145) (2026-11-28)
 
 
