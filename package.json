@@ -31,7 +31,7 @@
     "lint:fix": "eslint --fix .",
     "maker": "node bin/maker.js",
     "package:app": "electron-builder build -mw -p never",
-    "package:linux": "electron-builder build -l -p never",
+    "package:linux": "electron-builder build -l AppImage snap -p never && electron-builder build -l flatpak -c.appId=com._18xx_maker.app -p never",
     "pretty": "prettier -c .",
     "pretty:fix": "prettier --write .",
     "preview": "vite preview",
@@ -191,10 +191,6 @@
         },
         {
           "target": "snap",
-          "arch": "x64"
-        },
-        {
-          "target": "flatpak",
           "arch": "x64"
         }
       ],

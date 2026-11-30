@@ -176,7 +176,8 @@ pnpm build:app
 pnpm build:sb
 
 # Package the app: macOS and Windows (macOS host), or Linux (AppImage, snap and
-# flatpak, x64 only; needs snapcraft, flatpak and flatpak-builder)
+# flatpak, x64 only; needs snapcraft, flatpak and flatpak-builder. Flatpak ids
+# cannot start a segment with a digit, so its build overrides the app id)
 pnpm package:app
 pnpm package:linux
 ```
