@@ -174,6 +174,11 @@ pnpm bundle
 pnpm build
 pnpm build:app
 pnpm build:sb
+
+# Package the app: macOS and Windows (macOS host), or Linux (AppImage, snap and
+# flatpak, x64 only; needs snapcraft, flatpak and flatpak-builder)
+pnpm package:app
+pnpm package:linux
 ```
 
 ### Bundle size
