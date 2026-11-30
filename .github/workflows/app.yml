@@ -2,18 +2,12 @@ on:
   push:
     tags:
       - "*"
-  pull_request:
-    paths:
-      - package.json
-      - .github/workflows/app.yml
-      - electron/**
 
 name: App
 
 jobs:
   mac:
     name: App mac
-    if: github.event_name == 'push'
     runs-on: macos-latest
     permissions:
       contents: write
@@ -66,7 +60,7 @@ jobs:
       - name: Upload
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh release upload ${{ github.ref_name }} $(echo "${{ steps.build.outputs.ARTIFACTS }}" | xargs)
+        run: gh release upload --clobber ${{ github.ref_name }} $(echo "${{ steps.build.outputs.ARTIFACTS }}" | xargs)
       - name: Attest
         uses: actions/attest@v4
         id: attest
@@ -75,7 +69,6 @@ jobs:
 
   windows:
     name: App windows
-    if: github.event_name == 'push'
     runs-on: windows-latest
     permissions:
       contents: write
@@ -116,7 +109,7 @@ jobs:
       - name: Upload
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh release upload ${{ github.ref_name }} $(echo "${{ steps.build.outputs.ARTIFACTS }}" | xargs)
+        run: gh release upload --clobber ${{ github.ref_name }} $(echo "${{ steps.build.outputs.ARTIFACTS }}" | xargs)
       - name: Attest
         uses: actions/attest@v4
         with:
@@ -175,19 +168,10 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           DEBUG: "@malept/flatpak-bundler"
       - name: Upload
-        if: github.event_name == 'push'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh release upload ${{ github.ref_name }} $(echo "${{ steps.build.outputs.ARTIFACTS }}" | xargs)
+        run: gh release upload --clobber ${{ github.ref_name }} $(echo "${{ steps.build.outputs.ARTIFACTS }}" | xargs)
       - name: Attest
-        if: github.event_name == 'push'
         uses: actions/attest@v4
         with:
           subject-path: ${{ steps.build.outputs.ARTIFACTS }}
-      - name: Keep artifacts
-        if: github.event_name == 'pull_request'
-        uses: actions/upload-artifact@v4
-        with:
-          name: linux-${{ matrix.target }}
-          path: ${{ steps.build.outputs.ARTIFACTS }}
-          retention-days: 3
