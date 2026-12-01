@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.0-beta.148](https://github.com/18xx-maker/18xx-maker/compare/v1.0.0-beta.147...v1.0.0-beta.148) (2026-11-30)
+
+
+### :octocat: Continuous Integration
+
+* **electron:** clobber release assets and run app builds on releases only ([#1120](https://github.com/18xx-maker/18xx-maker/issues/1120)) ([e9ca6c3](https://github.com/18xx-maker/18xx-maker/commit/e9ca6c35241e6150444bfd95136614bb98d24761))
+
 ## [1.0.0-beta.147](https://github.com/18xx-maker/18xx-maker/compare/v1.0.0-beta.146...v1.0.0-beta.147) (2026-11-30)
 
 
