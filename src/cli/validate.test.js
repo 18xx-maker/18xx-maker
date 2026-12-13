@@ -458,6 +458,21 @@ describe("validate", () => {
     it.each([["4"], [0], [-3]])("rejects strokeWidth %j", (strokeWidth) => {
       expect(run(withBorder({ strokeWidth })).code).not.toBe(0);
     });
+
+    it("accepts a side", () => {
+      expect(run(withBorder({ side: 2 })).code).toBe(0);
+    });
+
+    it("accepts a list of sides", () => {
+      expect(run(withBorder({ side: [1, 2, 3] })).code).toBe(0);
+    });
+
+    it.each([[[]], [[1, 7]], [[2, 2]], [[0]], ["1"]])(
+      "rejects side %j",
+      (side) => {
+        expect(run(withBorder({ side })).code).not.toBe(0);
+      },
+    );
   });
 
   describe("the exports of a game", () => {

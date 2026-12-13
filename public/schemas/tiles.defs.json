@@ -23,7 +23,18 @@
       "items": {
         "type": "object",
         "properties": {
-          "side": { "$ref": "#/definitions/side" },
+          "side": {
+            "description": "The side of the hex the border is on, 1 to 6. A list of sides draws the same border on each of them.",
+            "oneOf": [
+              { "$ref": "#/definitions/side" },
+              {
+                "type": "array",
+                "items": { "$ref": "#/definitions/side" },
+                "minItems": 1,
+                "uniqueItems": true
+              }
+            ]
+          },
           "dashed": { "type": "boolean", "enum": [true] },
           "color": { "type": "string" },
           "width": { "type": "number" },

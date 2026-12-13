@@ -316,8 +316,14 @@ const HexTile = ({
     (r) => <OffBoardRevenue {...r} />,
   );
 
+  // A border with a list of sides is one border on each side
+  const bordersPerSide = hex.borders?.flatMap?.((b) =>
+    Array.isArray(b?.side) ? b.side.map((side) => ({ ...b, side })) : [b],
+  );
   let borders = (
-    <Position data={hex.borders}>{(b) => <Border {...b} />}</Position>
+    <Position data={bordersPerSide ?? hex.borders}>
+      {(b) => <Border {...b} />}
+    </Position>
   );
   let values = slot("inner", "values", hex.values, (v) => <Value {...v} />, {
     type: "value",

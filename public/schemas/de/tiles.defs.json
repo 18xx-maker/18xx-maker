@@ -23,7 +23,18 @@
       "items": {
         "type": "object",
         "properties": {
-          "side": { "$ref": "#/definitions/side" },
+          "side": {
+            "description": "Die Seite des Hexfelds, an der der Rand liegt, 1 bis 6. Eine Liste von Seiten zeichnet denselben Rand an jeder davon.",
+            "oneOf": [
+              { "$ref": "#/definitions/side" },
+              {
+                "type": "array",
+                "items": { "$ref": "#/definitions/side" },
+                "minItems": 1,
+                "uniqueItems": true
+              }
+            ]
+          },
           "dashed": { "type": "boolean", "enum": [true] },
           "color": { "type": "string" },
           "width": { "type": "number" },

@@ -942,11 +942,7 @@
       "quantity": 1,
       "color": "yellow",
       "track": [{ "type": "straight", "side": 1 }],
-      "borders": [
-        { "side": 1, "color": "violet", "width": 15 },
-        { "side": 2, "color": "violet", "width": 15 },
-        { "side": 3, "color": "violet", "width": 15 }
-      ]
+      "borders": [{ "side": [1, 2, 3], "color": "violet", "width": 15 }]
     },
     "B2": {
       "quantity": 1,

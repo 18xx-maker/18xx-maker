@@ -35,7 +35,20 @@
         "type": "object",
         "properties": {
           "side": {
-            "$ref": "#/definitions/side"
+            "description": "schema.tiles.borders.side",
+            "oneOf": [
+              {
+                "$ref": "#/definitions/side"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "$ref": "#/definitions/side"
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              }
+            ]
           },
           "dashed": {
             "type": "boolean",
