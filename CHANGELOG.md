@@ -1,5 +1,33 @@
 # Changelog
 
+## [1.0.0-beta.148](https://github.com/18xx-maker/18xx-maker/compare/v1.0.0-beta.147...v1.0.0-beta.148) (2026-11-30)
+
+
+### :octocat: Continuous Integration
+
+* **electron:** clobber release assets and run app builds on releases only ([#1120](https://github.com/18xx-maker/18xx-maker/issues/1120)) ([e9ca6c3](https://github.com/18xx-maker/18xx-maker/commit/e9ca6c35241e6150444bfd95136614bb98d24761))
+
+## [1.0.0-beta.147](https://github.com/18xx-maker/18xx-maker/compare/v1.0.0-beta.146...v1.0.0-beta.147) (2026-11-30)
+
+
+### :octocat: Continuous Integration
+
+* **electron:** build each app package in its own parallel job ([#1118](https://github.com/18xx-maker/18xx-maker/issues/1118)) ([d1ddd57](https://github.com/18xx-maker/18xx-maker/commit/d1ddd57b11b76dbc0d6d54c902e908a8d4640516))
+
+## [1.0.0-beta.146](https://github.com/18xx-maker/18xx-maker/compare/v1.0.0-beta.145...v1.0.0-beta.146) (2026-11-30)
+
+
+### :tada: Features
+
+* **electron:** build snap and flatpak packages for linux x64 ([#1116](https://github.com/18xx-maker/18xx-maker/issues/1116)) ([a64d4aa](https://github.com/18xx-maker/18xx-maker/commit/a64d4aa331e5713ec855b24786a3b7792160e9dd))
+
+## [1.0.0-beta.145](https://github.com/18xx-maker/18xx-maker/compare/v1.0.0-beta.144...v1.0.0-beta.145) (2026-11-28)
+
+
+### :tada: Features
+
+* **export:** export svg images from the web version ([#1114](https://github.com/18xx-maker/18xx-maker/issues/1114)) ([aa81146](https://github.com/18xx-maker/18xx-maker/commit/aa811464683d94e8a2223b3631fffdd223fa0971))
+
 ## [1.0.0-beta.144](https://github.com/18xx-maker/18xx-maker/compare/v1.0.0-beta.143...v1.0.0-beta.144) (2026-11-28)
 
 
