@@ -174,6 +174,16 @@ pnpm bundle
 pnpm build
 pnpm build:app
 pnpm build:sb
+
+# Package the app, one script per package (CI builds each in its own job).
+# mac: dmg and zip (macOS host). win: installer. Linux is x64 only: appimage,
+# snap (needs snapcraft) and flatpak (needs flatpak and flatpak-builder; ids
+# cannot start a segment with a digit, so its build overrides the app id)
+pnpm package:mac
+pnpm package:win
+pnpm package:appimage
+pnpm package:snap
+pnpm package:flatpak
 ```
 
 ### Bundle size
