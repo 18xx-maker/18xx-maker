@@ -105,3 +105,12 @@ longer than the thickness.
   ]
 }
 ```
+
+A `side` can also be a list of sides. The border is drawn on every listed
+side, so this outlines the whole hex:
+
+```json
+{
+  "borders": [{ "side": [1, 2, 3, 4, 5, 6], "color": "blue", "strokeWidth": 4 }]
+}
+```

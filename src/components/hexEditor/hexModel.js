@@ -278,6 +278,11 @@ export const rotateHex = (hex, steps) => {
     let next = item;
     if (typeof item.side === "number") {
       next = { ...next, side: rotateSide(item.side, turn) };
+    } else if (Array.isArray(item.side)) {
+      next = {
+        ...next,
+        side: item.side.map((s) => rotateSide(s, turn)),
+      };
     }
     if (typeof item.angle === "number") {
       next = { ...next, angle: (item.angle + turn * 60) % 360 };
@@ -401,15 +406,17 @@ export const elementPoint = (
   }
   let angle = typeof item.angle === "number" ? item.angle : 0;
   let percent = typeof item.percent === "number" ? item.percent : 0;
+  // A border on several sides is placed by the first
+  const side = Array.isArray(item.side) ? item.side[0] : item.side;
   if (
-    typeof item.side === "number" &&
+    typeof side === "number" &&
     typeof item.angle !== "number" &&
     typeof item.percent !== "number" &&
     key !== "cities" &&
     key !== "towns" &&
     key !== "centerTowns"
   ) {
-    angle = (item.side - 1) * 60 + orientation;
+    angle = (side - 1) * 60 + orientation;
     percent = key === "borders" || key === "divides" ? 1 : 0.7;
   }
   const x = typeof item.x === "number" ? item.x : 0;

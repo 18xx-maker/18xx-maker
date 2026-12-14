@@ -51,20 +51,20 @@ Editors.
 
 Manche Elemente haben ein Bedienelement, das besser passt als ein Feld:
 
-| Element                             | Wichtigste Felder                      | Bedienelement                                  |
-| ----------------------------------- | -------------------------------------- | ---------------------------------------------- |
-| Gleis                               | type, gauge, width, color              | eine Zeichnung zur Wahl der verbundenen Seiten |
-| Stadt, mittlere Stadt               | size, name, companies                  |                                                |
-| Ort, Mittelort, Boomtown            | name                                   |                                                |
-| Außenfeld-Einnahmen                 | name, revenues, rows                   |                                                |
-| Label                               | label, size, color                     |                                                |
-| Grenze                              | color, dashed, width                   | eine Zeichnung zur Wahl der Seite              |
-| Trennlinie, Tunneleingang           |                                        | eine Zeichnung zur Wahl der Seite              |
-| Wert, Name, Streckenbonus           | der Text oder die Zahl                 |                                                |
-| Symbol                              | width, noCircle                        | eine Liste der Symbole von 18xx Maker          |
-| Gelände                             | cost, size                             | eine Liste der Geländearten und Symbole        |
-| Form, Ware, Industrie, Gesellschaft | Text, Farben, `top`, `bottom`, `label` |                                                |
-| Brücke, Tunnel                      | cost, color, textColor                 |                                                |
+| Element                             | Wichtigste Felder                      | Bedienelement                                      |
+| ----------------------------------- | -------------------------------------- | -------------------------------------------------- |
+| Gleis                               | type, gauge, width, color              | eine Zeichnung zur Wahl der verbundenen Seiten     |
+| Stadt, mittlere Stadt               | size, name, companies                  |                                                    |
+| Ort, Mittelort, Boomtown            | name                                   |                                                    |
+| Außenfeld-Einnahmen                 | name, revenues, rows                   |                                                    |
+| Label                               | label, size, color                     |                                                    |
+| Grenze                              | color, dashed, width                   | eine Zeichnung zur Wahl einer oder mehrerer Seiten |
+| Trennlinie, Tunneleingang           |                                        | eine Zeichnung zur Wahl der Seite                  |
+| Wert, Name, Streckenbonus           | der Text oder die Zahl                 |                                                    |
+| Symbol                              | width, noCircle                        | eine Liste der Symbole von 18xx Maker              |
+| Gelände                             | cost, size                             | eine Liste der Geländearten und Symbole            |
+| Form, Ware, Industrie, Gesellschaft | Text, Farben, `top`, `bottom`, `label` |                                                    |
+| Brücke, Tunnel                      | cost, color, textColor                 |                                                    |
 
 Ein Name in der Typliste, den 18xx Maker nicht kennt, etwa der Name eines
 eigenen Symbols, bleibt erhalten und wird angezeigt. Ein Token ist Text, eine
