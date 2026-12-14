@@ -1,6 +1,6 @@
 {
   "name": "18xx-maker",
-  "version": "1.0.0-beta.144",
+  "version": "1.0.0-beta.148",
   "author": "Christopher Giroir <kelsin@valefor.com>",
   "description": "18xx Prototyper",
   "type": "module",
@@ -30,7 +30,11 @@
     "lint": "eslint .",
     "lint:fix": "eslint --fix .",
     "maker": "node bin/maker.js",
-    "package:app": "electron-builder build -mwl -p never",
+    "package:appimage": "electron-builder build -l AppImage -p never",
+    "package:flatpak": "electron-builder build -l flatpak -c.appId=com._18xx_maker.app -p never",
+    "package:mac": "electron-builder build -m -p never",
+    "package:snap": "electron-builder build -l snap -p never",
+    "package:win": "electron-builder build -w -p never",
     "pretty": "prettier -c .",
     "pretty:fix": "prettier --write .",
     "preview": "vite preview",
@@ -186,14 +190,24 @@
       "target": [
         {
           "target": "AppImage",
-          "arch": [
-            "x64",
-            "arm64"
-          ]
+          "arch": "x64"
+        },
+        {
+          "target": "snap",
+          "arch": "x64"
         }
       ],
+      "category": "Game",
       "icon": "electron/assets/18xx-maker.png",
       "executableName": "18xx-maker"
+    },
+    "snap": {
+      "grade": "stable",
+      "confinement": "strict"
+    },
+    "flatpak": {
+      "runtimeVersion": "25.08",
+      "baseVersion": "25.08"
     }
   },
   "dependencies": {
@@ -247,7 +261,7 @@
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.7",
     "@vitejs/plugin-react-swc": "^4.3.3",
-    "@vitest/browser": "^5.0.5",
+    "@vitest/browser": "^5.1.1",
     "@vitest/browser-playwright": "^5.0.3",
     "@vitest/coverage-v8": "^5.0.3",
     "@vitest/eslint-plugin": "^1.6.27",
