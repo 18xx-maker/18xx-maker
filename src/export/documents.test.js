@@ -8,12 +8,12 @@ import { exportJobs } from "#export/names";
 
 const data = { ...loadExportData(), slug: "18Test" };
 
-const list = (changes = {}, configChanges) => {
+const list = (changes = {}, configChanges, options, exportData = data) => {
   const game = { ...loadGame("18Test"), ...changes };
   const config = configChanges
     ? { ...loadGameConfig(game), ...configChanges }
     : loadGameConfig(game);
-  return documents(game, config, data);
+  return documents(game, config, exportData, options);
 };
 
 const ids = (docs) => docs.map((doc) => doc.id);
@@ -463,5 +463,99 @@ describe("sharing with the browser", () => {
     );
     expect(result.stderr).toBe("");
     expect(result.status).toBe(0);
+  });
+});
+
+describe("split cards", () => {
+  const cards = (docs) => docs.filter((doc) => doc.kind === "cards");
+  const split = { cardSplit: true };
+
+  it("has one sheet when the split is off", () => {
+    const docs = list();
+    expect(ids(docs)).toContain("cards:miniEuroDie");
+    expect(ids(docs).some((id) => id.startsWith("cards:miniEuroDie:"))).toBe(
+      false,
+    );
+  });
+
+  it("has a sheet for each type of card in order", () => {
+    const docs = cards(list({}, undefined, split));
+    expect(docs.map((doc) => doc.basename)).toEqual([
+      "cards-miniEuroDie-privates",
+      "cards-miniEuroDie-shares",
+      "cards-miniEuroDie-trains",
+      "cards-miniEuroDie-numbers",
+    ]);
+    expect(byId(docs, "cards:miniEuroDie:trains")).toMatchObject({
+      kind: "cards",
+      query: {
+        hidePrivates: "true",
+        hideShares: "true",
+        hideNumbers: "true",
+      },
+    });
+  });
+
+  it("names them without the layout with plainSheetNames", () => {
+    const docs = cards(
+      list({}, undefined, split, { ...data, plainSheetNames: true }),
+    );
+    expect(docs.map((doc) => doc.basename)).toEqual([
+      "cards-privates",
+      "cards-shares",
+      "cards-trains",
+      "cards-numbers",
+    ]);
+  });
+
+  it("has a sheet for each layout and type with every layout", () => {
+    const docs = cards(
+      list({}, { export: { allLayouts: true } }, split, {
+        ...data,
+        plainSheetNames: true,
+      }),
+    );
+    expect(docs).toHaveLength(4 * data.layouts.cards.length);
+    expect(new Set(ids(docs)).size).toBe(docs.length);
+    expect(docs.every((doc) => doc.query["config.cards.layout"])).toBe(true);
+    expect(docs.map((doc) => doc.basename)).toContain(
+      `cards-${data.layouts.cards[0]}-trains`,
+    );
+  });
+
+  it("leaves out a type the game has none of", () => {
+    const docs = cards(
+      list({ privates: undefined, players: undefined }, undefined, split),
+    );
+    expect(docs.map((doc) => doc.basename)).toEqual([
+      "cards-miniEuroDie-shares",
+      "cards-miniEuroDie-trains",
+    ]);
+    expect(
+      cards(
+        list(
+          {
+            companies: undefined,
+            privates: undefined,
+            trains: undefined,
+            players: undefined,
+          },
+          undefined,
+          split,
+        ),
+      ),
+    ).toEqual([]);
+  });
+
+  it("counts trains that print on cards", () => {
+    const trains = loadGame("18Test").trains.map((train) => ({
+      ...train,
+      quantity: 0,
+      print: undefined,
+    }));
+    const docs = cards(list({ trains }, undefined, split));
+    expect(docs.map((doc) => doc.basename)).not.toContain(
+      "cards-miniEuroDie-trains",
+    );
   });
 });

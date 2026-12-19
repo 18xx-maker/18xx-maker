@@ -1,4 +1,4 @@
-import { flatten, map, range } from "ramda";
+import { flatten, map, prop, range } from "ramda";
 
 import { applyCompanyOverrides } from "../util/companies/companyOverrides.js";
 import {
@@ -8,6 +8,7 @@ import {
 import {
   addPaginationData,
   compileCompanies,
+  fillArray,
   maxPlayers,
   printableHeight,
   printableWidth,
@@ -39,6 +40,9 @@ export const BACKGROUND_PAGES = [
   "tile-manifest",
 ];
 
+// The types of card of the cards page, in print order
+const CARD_TYPES = ["privates", "shares", "trains", "numbers"];
+
 const inches = (size) =>
   size && { widthIn: size.width / 100, heightIn: size.height / 100 };
 
@@ -69,9 +73,15 @@ const inches = (size) =>
 //   basename  the name of the file, without the game or the extension
 //   variation the map variation, for the map documents
 //
-// options are { cardBleed }: the bleed in units around the single card images
-// (0 for none), see the `exports.cards.bleed` of a game
-export const documents = (game, config, data, { cardBleed = 0 } = {}) => {
+// options are { cardBleed, cardSplit }: the bleed in units around the single
+// card images (0 for none) and if the cards sheet is a sheet for each type of
+// card, see the `exports.cards` of a game
+export const documents = (
+  game,
+  config,
+  data,
+  { cardBleed = 0, cardSplit = false } = {},
+) => {
   const { slug } = data;
   const paper = {
     width: config.paper.width,
@@ -137,21 +147,59 @@ export const documents = (game, config, data, { cardBleed = 0 } = {}) => {
   // document for each layout when asked for
   // Tokens have no layout in their name unless there are several, and neither
   // do the other sheets with plainSheetNames
-  const sheet = (kind, layoutConfig) => {
+  // With types, the sheet is a sheet for each of them, with the other types
+  // hidden (the cards page has hidePrivates, hideShares, hideTrains and
+  // hideNumbers)
+  const sheet = (kind, layoutConfig, types = []) => {
     const all = config.export && config.export.allLayouts;
     for (const layout of all ? data.layouts[kind] : [layoutConfig.layout]) {
-      add({
-        id: `${kind}:${layout}`,
-        kind,
-        route: kind,
-        query: all ? { [`config.${kind}.layout`]: layout } : {},
-        basename:
-          !all && (kind === "tokens" || data.plainSheetNames)
-            ? kind
-            : `${kind}-${layout}`,
-      });
+      const id = `${kind}:${layout}`;
+      const query = all ? { [`config.${kind}.layout`]: layout } : {};
+      const basename =
+        !all && (kind === "tokens" || data.plainSheetNames)
+          ? kind
+          : `${kind}-${layout}`;
+      if (types.length === 0) {
+        add({ id, kind, route: kind, query, basename });
+        continue;
+      }
+      for (const type of types) {
+        add({
+          id: `${id}:${type}`,
+          kind,
+          route: kind,
+          query: {
+            ...query,
+            ...Object.fromEntries(
+              CARD_TYPES.filter((other) => other !== type).map((other) => [
+                `hide${other[0].toUpperCase()}${other.slice(1)}`,
+                "true",
+              ]),
+            ),
+          },
+          basename: `${basename}-${type}`,
+        });
+      }
     }
   };
+
+  // The companies (with the overrides of the config) and the trains that print
+  // on cards, in the order the single cards are
+  const companies =
+    applyCompanyOverrides(
+      data.companyOverrides,
+      compileCompanies(game),
+      config.overrideCompanies,
+      config.overrideSelection,
+    ) || [];
+  // Trains owned by companies come after the game's trains
+  const cardTrains = [
+    ...(game.trains || []),
+    ...cardCompanyTrains(companies, config.charters, game.trains),
+  ];
+  const shares = flatten(
+    map((c) => map((s) => ({ ...s, company: c }), c.shares || []), companies),
+  );
 
   // Background
   add({
@@ -169,7 +217,22 @@ export const documents = (game, config, data, { cardBleed = 0 } = {}) => {
 
   // Cards
   if (game.companies || game.privates || game.trains || game.players) {
-    sheet("cards", config.cards);
+    // The types the cards page prints cards of (see components/cards)
+    const has = {
+      privates: (game.privates || []).length > 0,
+      shares: companies.some(
+        (c) => fillArray(prop("quantity"), c.shares || []).length > 0,
+      ),
+      trains:
+        fillArray((t) => t.print || t.quantity, game.trains || []).length > 0 ||
+        cardCompanyTrains(companies, config.charters, game.trains).length > 0,
+      numbers: maxPlayers(game.players || []) > 0,
+    };
+    sheet(
+      "cards",
+      config.cards,
+      cardSplit ? CARD_TYPES.filter((type) => has[type]) : [],
+    );
   }
 
   // Charters
@@ -273,18 +336,7 @@ export const documents = (game, config, data, { cardBleed = 0 } = {}) => {
   (game.privates || []).forEach((_, i) =>
     card("private", i, `card-private-${i + 1}`),
   );
-  const companies =
-    applyCompanyOverrides(
-      data.companyOverrides,
-      compileCompanies(game),
-      config.overrideCompanies,
-      config.overrideSelection,
-    ) || [];
-  // Trains owned by companies come after the game's trains
-  [
-    ...(game.trains || []),
-    ...cardCompanyTrains(companies, config.charters, game.trains),
-  ].forEach((train, i) =>
+  cardTrains.forEach((train, i) =>
     card(
       "train",
       i,
@@ -292,9 +344,6 @@ export const documents = (game, config, data, { cardBleed = 0 } = {}) => {
     ),
   );
 
-  const shares = flatten(
-    map((c) => map((s) => ({ ...s, company: c }), c.shares || []), companies),
-  );
   shares.forEach((share, i) =>
     card("share", i, `card-share-${i + 1}-${safeName(share.company.abbrev)}`),
   );

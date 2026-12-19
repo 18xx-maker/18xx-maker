@@ -71,12 +71,12 @@ const appDefaults = (game) => ({
 // The options of an export of the game, in the order of the `exports` field of
 // the game (see resolveExportOptions): the defaults of the app, the game's
 // `exports` and what the user chose. userOptions are
-//   { formats, docs, layouts, background, dpi, cardBleed, variation,
-//     b18: { version, author } }
+//   { formats, docs, layouts, background, dpi, cardBleed, cardSplit,
+//     variation, b18: { version, author } }
 // with what is left out coming from the layers below. A variation of null is
 // every variation, also when the game's `exports` has one.
 const resolveOptions = (game, layers, userOptions = {}) => {
-  const { dpi, cardBleed, ...user } = userOptions;
+  const { dpi, cardBleed, cardSplit, ...user } = userOptions;
   return resolveExportOptions({
     defaults: appDefaults(game),
     game: game.exports,
@@ -88,7 +88,7 @@ const resolveOptions = (game, layers, userOptions = {}) => {
           mergeDeepRight(layers.userConfig || {}, layers.storedConfig || {}),
         ),
       png: { dpi },
-      cards: { bleed: cardBleed },
+      cards: { bleed: cardBleed, split: cardSplit },
     },
   });
 };
@@ -111,6 +111,7 @@ export const exportDefaults = (game, layers) => {
         : null,
     dpi: options.png.dpi,
     cardBleed: options.cards.bleed,
+    cardSplit: options.cards.split,
     b18: options.b18,
   };
 };
@@ -126,6 +127,8 @@ export const exportDefaults = (game, layers) => {
 //              market, par, revenue and tile manifest (the others are always
 //              transparent, b18 images and svgs do not take it)
 //   dpi        of the pngs, at most MAX_DPI (an svg has none)
+//   cardBleed  the bleed of the single card pngs, in units
+//   cardSplit  a cards pdf for each type of card instead of one for all
 //   variation  only this map variation
 //   b18        { version, author } of the Board 18 box
 // What is left out is the `exports` of the game, or the default of the app
@@ -145,7 +148,10 @@ export const planExport = (game, layers, userOptions, assets) => {
     exportJobs(
       game,
       selectDocs(
-        documents(game, config, data, { cardBleed: options.cards.bleed }),
+        documents(game, config, data, {
+          cardBleed: options.cards.bleed,
+          cardSplit: options.cards.split,
+        }),
         { docs, variation },
       ),
       files,
