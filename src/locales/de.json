@@ -692,6 +692,8 @@
     "documents": "Dokumente",
     "documentsDescription": "Nur für PDF-, PNG- und SVG-Dateien.",
     "allLayouts": "Jedes Layout eines Bogens",
+    "splitCards": "Karten nach Typ aufteilen",
+    "splitCardsDescription": "Ein Karten-PDF für jeden Typ: Privatgesellschaften, Anteile, Züge und Spielernummern.",
     "background": "Bildhintergrund",
     "backgroundDescription": "Für die PNG-Bilder von Karte, Aktienmarkt, Par-Tabelle, Einnahmentabelle und Plättchenübersicht, standardmäßig weiß. Die übrigen PNG-Bilder (Hintergrund, Karten, Gesellschaftskarten, Token und Plättchen) sind immer transparent. Board18-Karten und -Aktienmärkte sind immer weiß, ihre Token und Plättchen transparent. SVG-Bilder sind immer transparent.",
     "transparent": "Transparent",

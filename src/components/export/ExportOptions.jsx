@@ -78,6 +78,7 @@ const ExportOptions = ({ game, layers, open, onOpenChange }) => {
   const [formats, setFormats] = useState(initial.formats);
   const [docs, setDocs] = useState(initial.docs);
   const [layoutsAll, setLayoutsAll] = useState(initial.layouts === "all");
+  const [cardSplit, setCardSplit] = useState(initial.cardSplit);
   const [variation, setVariation] = useState(
     initial.variation === null ? ALL : String(initial.variation),
   );
@@ -98,6 +99,7 @@ const ExportOptions = ({ game, layers, open, onOpenChange }) => {
     setFormats(initial.formats);
     setDocs(initial.docs);
     setLayoutsAll(initial.layouts === "all");
+    setCardSplit(initial.cardSplit);
     setVariation(initial.variation === null ? ALL : String(initial.variation));
     setDpi(String(initial.dpi));
     setCardBleed(String(initial.cardBleed));
@@ -118,6 +120,7 @@ const ExportOptions = ({ game, layers, open, onOpenChange }) => {
     formats,
     docs,
     layouts: layoutsAll ? "all" : "current",
+    cardSplit,
     variation: variation === ALL ? null : Number(variation),
     dpi: Number(dpiValid ? dpi : MAX_DPI),
     cardBleed: bleedValid ? Number(cardBleed) : initial.cardBleed,
@@ -133,10 +136,11 @@ const ExportOptions = ({ game, layers, open, onOpenChange }) => {
             formats,
             docs,
             layouts: layoutsAll ? "all" : "current",
+            cardSplit,
             variation: variation === ALL ? null : Number(variation),
           }).jobs.length
         : null,
-    [game, layers, open, formats, docs, layoutsAll, variation],
+    [game, layers, open, formats, docs, layoutsAll, cardSplit, variation],
   );
   const problem =
     (formats.length === 0 && t("export.noFormat")) ||
@@ -250,6 +254,32 @@ const ExportOptions = ({ game, layers, open, onOpenChange }) => {
               />
               <Label htmlFor="export-layouts">{t("export.allLayouts")}</Label>
             </div>
+            {capability.electron && (
+              <div className="flex flex-col gap-1">
+                <div className="flex items-center gap-2">
+                  <Switch
+                    id="export-split-cards"
+                    checked={cardSplit}
+                    disabled={
+                      running ||
+                      !formats.includes("pdf") ||
+                      !docs.includes("cards")
+                    }
+                    aria-describedby="export-split-cards-description"
+                    onCheckedChange={setCardSplit}
+                  />
+                  <Label htmlFor="export-split-cards">
+                    {t("export.splitCards")}
+                  </Label>
+                </div>
+                <p
+                  id="export-split-cards-description"
+                  className="text-sm text-muted-foreground"
+                >
+                  {t("export.splitCardsDescription")}
+                </p>
+              </div>
+            )}
           </fieldset>
 
           {variations && (
