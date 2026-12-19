@@ -2460,7 +2460,7 @@
         },
         "cards": {
           "type": "object",
-          "description": "Options of the single card png images.",
+          "description": "Options of the card images and the cards sheet.",
           "properties": {
             "bleed": {
               "type": "number",
@@ -2470,7 +2470,7 @@
             },
             "split": {
               "type": "boolean",
-              "description": "Write the cards sheet as one PDF for each type of card (privates, shares, trains and player numbers) instead of one for all of them. Off by default.",
+              "description": "Write the cards sheet as one PDF for each type of card (privates, shares, trains and number cards) instead of one for all of them. Off by default.",
               "default": false
             }
           },

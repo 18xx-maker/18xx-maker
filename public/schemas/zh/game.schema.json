@@ -2460,7 +2460,7 @@
         },
         "cards": {
           "type": "object",
-          "description": "单张卡牌 png 图片的选项。",
+          "description": "卡牌图片和卡牌页的选项。",
           "properties": {
             "bleed": {
               "type": "number",
@@ -2470,7 +2470,7 @@
             },
             "split": {
               "type": "boolean",
-              "description": "将卡牌页按卡牌类型(私营公司、股票、列车和玩家编号)分别导出为一个 PDF,而不是全部合为一个。默认关闭。",
+              "description": "将卡牌页按卡牌类型(私有公司、股票、火车和数字牌)分别导出为一个 PDF,而不是全部合为一个。默认关闭。",
               "default": false
             }
           },

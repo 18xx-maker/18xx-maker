@@ -2460,7 +2460,7 @@
         },
         "cards": {
           "type": "object",
-          "description": "Optionen der png-Bilder einzelner Karten.",
+          "description": "Optionen der Kartenbilder und des Kartenblatts.",
           "properties": {
             "bleed": {
               "type": "number",
@@ -2470,7 +2470,7 @@
             },
             "split": {
               "type": "boolean",
-              "description": "Schreibt das Kartenblatt als je ein PDF für jede Kartenart (Privatgesellschaften, Anteile, Züge und Spielernummern) statt eines PDFs für alle. Standardmäßig aus.",
+              "description": "Schreibt das Kartenblatt als je ein PDF für jede Kartenart (Privatgesellschaften, Aktien, Züge und Zahlenkarten) statt eines PDFs für alle. Standardmäßig aus.",
               "default": false
             }
           },

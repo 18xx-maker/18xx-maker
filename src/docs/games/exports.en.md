@@ -40,8 +40,8 @@ Every option is optional, leave out what you do not want to set.
 (a Board18 box has its own images, but takes the `variation`). `png.dpi` is only
 for the png files: the images of a Board18 box are always one pixel for each
 unit. The svg files (the map, market, par, revenue, tiles and tokens) are transparent
-and have no resolution, `png.dpi` and `background` do not change them. The pdf
-and svg files have no options of their own besides the shared ones.
+and have no resolution, `png.dpi` and `background` do not change them. Only the pdf files have an option of their own,
+`cards.split`; the svg files have none besides the shared ones.
 
 The options that are about where and how the command runs are not part of the
 game: `--out`, `--jobs`, `--all`, `--config` and `--debug` are flags only.

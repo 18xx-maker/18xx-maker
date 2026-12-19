@@ -32,7 +32,7 @@
 | `b18.version` | `--b18-version`                          | Board18 游戏盒的版本                                                                                                                                               | `1.0`                                                              |
 | `b18.author`  | `--b18-author`                           | Board18 游戏盒的作者                                                                                                                                               | `maker config` 的 `b18.author`,或您的姓名;在应用中则为游戏的设计师 |
 
-`docs`、`layouts` 和 `variation` 适用于 pdf、png 和 svg 文件(Board18 游戏盒有自己的图片,但会采用 `variation`)。`png.dpi` 只适用于 png 文件:Board18 游戏盒中的图片始终每个单位使用一个像素。svg 文件(地图、股市、发行价、收益、地块和标记)是透明的,没有分辨率,`png.dpi` 和 `background` 不会改变它们。pdf 和 svg 文件除了共有的选项之外,没有自己专属的选项。
+`docs`、`layouts` 和 `variation` 适用于 pdf、png 和 svg 文件(Board18 游戏盒有自己的图片,但会采用 `variation`)。`png.dpi` 只适用于 png 文件:Board18 游戏盒中的图片始终每个单位使用一个像素。svg 文件(地图、股市、发行价、收益、地块和标记)是透明的,没有分辨率,`png.dpi` 和 `background` 不会改变它们。只有 pdf 文件有自己专属的选项 `cards.split`;svg 文件除了共有的选项之外没有专属选项。
 
 与命令在哪里、如何运行有关的选项不属于游戏:`--out`、`--jobs`、`--all`、`--config` 和 `--debug` 只是命令行标志。
 

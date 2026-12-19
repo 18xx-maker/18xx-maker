@@ -57,13 +57,14 @@ Ihr Menü enthält diese Einträge:
 - Spiel als PDF-Dokumente exportieren
 - Spiel als PNG-Bilder exportieren
 - Spiel als Board18-Box exportieren
+- Diese Seite als PDF-Dokument exportieren
 - Exportoptionen
 
 Bei den Einträgen für das ganze Spiel wirst du gebeten, einen Ordner in deinem
 Dateisystem auszuwählen, in den alle Dateien geschrieben werden. Die App öffnet
 den Ordner, wenn sie fertig ist, sofern die Einstellung _Ordner nach dem Export öffnen_ aktiv ist. Beim Board18-Eintrag landen eine Zip-Datei und
-die darin enthaltenen Dateien im Ordner. Um eine einzelne Seite zu exportieren,
-verwende _Exportoptionen_ und wähle die gewünschten Dokumente aus.
+die darin enthaltenen Dateien im Ordner. _Diese Seite als PDF-Dokument exportieren_
+schreibt nur die Seite, die du gerade ansiehst (oder drücke `c` bei geöffnetem Menü), und fragt nach einem Dateinamen. Die Filter in der URL der Seite, etwa der Kartenfilter, bleiben erhalten, sodass du nur die gewünschten Kartenarten exportieren kannst.
 
 Während eines Exports wird eine Fortschrittsmeldung angezeigt. Ein vollständiger
 Export, der über das Fenster _Exportoptionen_ gestartet wurde, kann dort
@@ -82,6 +83,9 @@ ein vollständiger Export erzeugt:
   Token, ...), für PDF- und PNG-Dateien.
 - **Jedes Layout eines Bogens:** eine Datei für jedes Layout der Karten,
   Plättchen und Token, statt nur des Layouts aus deinen Einstellungen.
+- **Karten nach Typ aufteilen:** ein Karten-PDF für jeden Typ
+  (Privatgesellschaften, Aktien, Züge und Zahlenkarten) statt eines PDFs für
+  alle.
 - **Kartenvariante:** eine Variante oder alle Varianten, für Spiele mit mehr als
   einer Karte.
 - **PNG-Auflösung:** von 1 bis 300 dpi. 300 ist der Standardwert und das

@@ -42,8 +42,8 @@ Board18-Box hat eigene Bilder, berücksichtigt aber die `variation`). `png.dpi`
 gilt nur für die PNG-Dateien: Die Bilder einer Board18-Box haben immer einen
 Pixel pro Einheit. Die SVG-Dateien (Karte, Aktienmarkt, Par-Tabelle, Einnahmentabelle, Plättchen
 und Token) sind transparent und haben keine Auflösung, `png.dpi` und
-`background` ändern sie nicht. Die PDF- und SVG-Dateien haben außer den
-gemeinsamen keine eigenen Optionen.
+`background` ändern sie nicht. Nur die PDF-Dateien haben eine eigene
+Option, `cards.split`; die SVG-Dateien haben außer den gemeinsamen keine.
 
 Die Optionen dazu, wo und wie der Befehl läuft, gehören nicht zum Spiel:
 `--out`, `--jobs`, `--all`, `--config` und `--debug` gibt es nur als Flags.
