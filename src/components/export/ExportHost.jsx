@@ -32,7 +32,7 @@ import {
 } from "@/state/selectors";
 import { trackEvent } from "@/util/analytics";
 import capability from "@/util/capability";
-import { planExport } from "@/util/exportPlan";
+import { exportablePage, planExport, planSingle } from "@/util/exportPlan";
 import { useBooleanParam } from "@/util/query";
 
 // Marks the buttons that open the menu (the toolbar button of the edit pages
@@ -92,6 +92,7 @@ const ExportHost = () => {
   const web = useWebExport();
   const electron = capability.electron;
 
+  const pageExport = electron && exportablePage(location.pathname, slug);
   const hidden = print || !game;
 
   // The flags do not outlive the game they were opened for
@@ -125,6 +126,11 @@ const ExportHost = () => {
     exportFiles(planExport(game, layers, { formats: [format] }, assets));
   };
 
+  const handlePage = () => {
+    trackEvent("exportPage", location, { media: "pdf" });
+    exportFiles(planSingle(game, layers, location, "pdf", assets));
+  };
+
   // Keys inside the open menu, which must not reach the global key bindings
   const handleMenuKeyDown = (event) => {
     if (event.altKey || event.ctrlKey || event.metaKey) return;
@@ -135,6 +141,7 @@ const ExportHost = () => {
           n: () => handleAll("png"),
           s: () => handleAll("svg"),
           b: () => handleAll("b18"),
+          ...(pageExport && { c: handlePage }),
           o: () => setOptions(true),
         }
       : { s: () => handleAll("svg"), o: () => setOptions(true) };
@@ -203,6 +210,14 @@ const ExportHost = () => {
             </DropdownMenuItem>
           )}
           <DropdownMenuSeparator />
+          {pageExport && (
+            <DropdownMenuItem onSelect={handlePage}>
+              <FileText />
+              <span>
+                <KeyLabel text={t("export.pagePdf")} shortcut="c" word="page" />
+              </span>
+            </DropdownMenuItem>
+          )}
           <DropdownMenuItem onSelect={() => setOptions(true)}>
             <Settings2 />
             <span>

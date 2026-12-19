@@ -5,6 +5,7 @@ import { validateRequest } from "@/export/service.js";
 import {
   exportDefaults,
   exportPages,
+  exportablePage,
   planExport,
   planSingle,
 } from "@/util/exportPlan";
@@ -410,6 +411,30 @@ describe("planExport with the exports of a game", () => {
     );
 
     expect(request.dpi).toBe(120);
+  });
+});
+
+describe("exportablePage", () => {
+  it.each([
+    "/games/18Test/cards",
+    "/games/18Test/map",
+    "/games/18Test/cards/train/0",
+    "/games/18Test/charters/1",
+    "/games/18Test/tiles/57",
+    "/games/18Test/tokens/0",
+  ])("is true for %s", (pathname) => {
+    expect(exportablePage(pathname, "18Test")).toBe(true);
+  });
+
+  it.each([
+    ["/games/18Test", "18Test"],
+    ["/games/18Test/problems", "18Test"],
+    ["/games/18Test/history", "18Test"],
+    ["/games/18Test/b18/map", "18Test"],
+    ["/games/1889/map", "18Test"],
+    ["/docs", "18Test"],
+  ])("is false for %s", (pathname, slug) => {
+    expect(exportablePage(pathname, slug)).toBe(false);
   });
 });
 

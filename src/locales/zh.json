@@ -678,6 +678,7 @@
     "allPng": "将游戏导出为 PNG 图片",
     "allSvg": "将游戏导出为 SVG 图片",
     "b18": "将游戏导出为 Board18 游戏盒",
+    "pagePdf": "将此页面导出为 PDF 文档",
     "options": "导出选项",
     "optionsTitle": "导出 {{title}}",
     "optionsDescription": "选择要导出的文件。这些选项默认取自游戏文件中的导出设置,点击“重置”可恢复。Board18 游戏盒始终每个单位使用一个像素。",

@@ -185,6 +185,24 @@ export const planExport = (game, layers, userOptions, assets) => {
   };
 };
 
+const SUBPAGES = ["cards", "charters", "tiles", "tokens"];
+
+// Whether a url path of the loaded game (slug) is a page that prints: one of
+// DOCS, or an element of cards, charters, tiles and tokens
+export const exportablePage = (pathname, slug) => {
+  const [games, game, page, ...rest] = pathname.split("/").slice(1);
+
+  try {
+    if (games !== "games" || decodeURIComponent(game) !== slug) return false;
+  } catch {
+    return false;
+  }
+
+  if (rest.length === 0) return DOCS.includes(page);
+  if (page === "cards") return rest.length === 2;
+  return SUBPAGES.includes(page) && rest.length === 1;
+};
+
 // What the main process exports for the page the app shows: a pdf or png of
 // "/games/1889/map?variation=0" (location.pathname and location.search),
 // saved under a name the user chooses. A png is of the .printElement, and

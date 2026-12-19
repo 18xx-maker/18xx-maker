@@ -678,6 +678,7 @@
     "allPng": "Export game as png images",
     "allSvg": "Export game as svg images",
     "b18": "Export game as a Board18 box",
+    "pagePdf": "Export this page as a pdf document",
     "options": "Export options",
     "optionsTitle": "Export {{title}}",
     "optionsDescription": "Choose the files to export. The options start as the exports of the game file, and Reset brings them back. Board18 boxes are always at one pixel for each unit.",
