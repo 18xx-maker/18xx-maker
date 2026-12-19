@@ -523,6 +523,14 @@ describe("split cards", () => {
     );
   });
 
+  it("leaves out the numbers when the game has no number cards", () => {
+    const docs = cards(list({ numberCards: [] }, undefined, split));
+    expect(docs.map((doc) => doc.basename)).not.toContain(
+      "cards-miniEuroDie-numbers",
+    );
+    expect(docs.length).toBeGreaterThan(0);
+  });
+
   it("leaves out a type the game has none of", () => {
     const docs = cards(
       list({ privates: undefined, players: undefined }, undefined, split),

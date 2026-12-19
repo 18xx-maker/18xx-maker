@@ -226,7 +226,9 @@ export const documents = (
       trains:
         fillArray((t) => t.print || t.quantity, game.trains || []).length > 0 ||
         cardCompanyTrains(companies, config.charters, game.trains).length > 0,
-      numbers: maxPlayers(game.players || []) > 0,
+      numbers:
+        maxPlayers(game.players || []) > 0 &&
+        (game.numberCards ?? (game.number_cards || [null])).length > 0,
     };
     sheet(
       "cards",
