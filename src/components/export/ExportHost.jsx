@@ -214,7 +214,11 @@ const ExportHost = () => {
             <DropdownMenuItem onSelect={handlePage}>
               <FileText />
               <span>
-                <KeyLabel text={t("export.pagePdf")} shortcut="c" word="page" />
+                <KeyLabel
+                  text={t("export.pagePdf")}
+                  shortcut="c"
+                  word="document"
+                />
               </span>
             </DropdownMenuItem>
           )}

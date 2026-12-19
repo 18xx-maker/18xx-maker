@@ -1769,7 +1769,7 @@
     "key": "按键",
     "use": "用途",
     "notes": "备注",
-    "exportMenu": "打开导出菜单后:s 导出 SVG,o 打开导出选项。在应用中,p 导出 PDF,n 导出 PNG,b 导出 Board18 文件。",
+    "exportMenu": "打开导出菜单后:s 导出 SVG,o 打开导出选项。在应用中,p 导出 PDF,n 导出 PNG,b 导出 Board18 文件,c 将当前页面导出为 PDF。",
     "keys": {
       "escape": {
         "use": "返回:先关闭编辑面板或配置面板,再从编辑页面返回游戏页面,最后回到首页",

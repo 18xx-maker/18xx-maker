@@ -1769,7 +1769,7 @@
     "key": "Key",
     "use": "Use",
     "notes": "Notes",
-    "exportMenu": "With the export menu open: s exports SVGs and o opens the export options. In the app p exports PDFs, n exports PNGs and b exports a Board18 file.",
+    "exportMenu": "With the export menu open: s exports SVGs and o opens the export options. In the app p exports PDFs, n exports PNGs, b exports a Board18 file and c exports the page on screen as a PDF.",
     "keys": {
       "escape": {
         "use": "Go back: close the edit or config panel, then leave the edit page for the game page, then go home",

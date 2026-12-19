@@ -1769,7 +1769,7 @@
     "key": "Taste",
     "use": "Verwendung",
     "notes": "Hinweise",
-    "exportMenu": "Bei geöffnetem Exportmenü: s exportiert SVGs und o öffnet die Exportoptionen. In der App exportiert p PDFs, n PNGs und b eine Board18-Datei.",
+    "exportMenu": "Bei geöffnetem Exportmenü: s exportiert SVGs und o öffnet die Exportoptionen. In der App exportiert p PDFs, n PNGs, b eine Board18-Datei und c die angezeigte Seite als PDF.",
     "keys": {
       "escape": {
         "use": "Zurück: schließt zuerst das Bearbeitungs- oder Konfigurationspanel, verlässt dann die Bearbeitungsseite und wechselt zur Spielseite, dann zur Startseite",
