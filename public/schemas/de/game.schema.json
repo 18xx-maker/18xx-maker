@@ -2467,6 +2467,11 @@
               "description": "Der Beschnitt um jedes einzelne Kartenbild, in Einheiten von 1/100 Zoll (12.5 ist 1/8 Zoll), wie --card-bleed. Das Bild ist die Karte plus der Beschnitt auf jeder Seite, wobei der Kartenhintergrund den Beschnitt füllt, bereit für eine Kartendruckerei. Logos und Ränder werden nicht erweitert. Die Bögen behalten das cards.bleed der Konfiguration. Standard ist 0, kein Beschnitt.",
               "minimum": 0,
               "maximum": 50
+            },
+            "split": {
+              "type": "boolean",
+              "description": "Schreibt das Kartenblatt als je ein PDF für jede Kartenart (Privatgesellschaften, Anteile, Züge und Spielernummern) statt eines PDFs für alle. Standardmäßig aus.",
+              "default": false
             }
           },
           "additionalProperties": false

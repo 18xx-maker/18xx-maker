@@ -2467,6 +2467,11 @@
               "description": "The bleed around each single card image, in units of 1/100 inch (12.5 is 1/8 inch), like --card-bleed. The image is the card plus the bleed on every side, with the card background filling the bleed, ready for a card printing company. Logos and borders are not extended. The sheets keep the cards.bleed of the config. Defaults to 0, no bleed.",
               "minimum": 0,
               "maximum": 50
+            },
+            "split": {
+              "type": "boolean",
+              "description": "Write the cards sheet as one PDF for each type of card (privates, shares, trains and player numbers) instead of one for all of them. Off by default.",
+              "default": false
             }
           },
           "additionalProperties": false

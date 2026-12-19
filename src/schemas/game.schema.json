@@ -2467,6 +2467,11 @@
               "description": "schema.game.exports.cards.bleed",
               "minimum": 0,
               "maximum": 50
+            },
+            "split": {
+              "type": "boolean",
+              "description": "schema.game.exports.cards.split",
+              "default": false
             }
           },
           "additionalProperties": false
