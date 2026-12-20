@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.0-beta.151](https://github.com/18xx-maker/18xx-maker/compare/v1.0.0-beta.150...v1.0.0-beta.151) (2026-12-20)
+
+
+### :package: Build System
+
+* **deps:** bump semver from 5.7.2 to 5.7.3 in the npm_and_yarn group across 1 directory ([#1128](https://github.com/18xx-maker/18xx-maker/issues/1128)) ([53101b0](https://github.com/18xx-maker/18xx-maker/commit/53101b021061e056aca8251ae9050df216146619))
+
 ## [1.0.0-beta.150](https://github.com/18xx-maker/18xx-maker/compare/v1.0.0-beta.149...v1.0.0-beta.150) (2026-12-20)
 
 
