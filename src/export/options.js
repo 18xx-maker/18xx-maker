@@ -24,7 +24,7 @@ export const DEFAULTS = {
   background: "white",
   png: { dpi: MAX_DPI },
   b18: { version: "1.0" },
-  cards: { bleed: 0 },
+  cards: { bleed: 0, split: false },
 };
 
 const isList = (value, valid) =>
@@ -35,7 +35,7 @@ const isText = (value) => typeof value === "string" && value.length > 0;
 
 // The valid options of a layer, in the shape of the `exports` field:
 //   { formats, docs, layouts, background, variation,
-//     png: { dpi }, b18: { version, author }, cards: { bleed } }
+//     png: { dpi }, b18: { version, author }, cards: { bleed, split } }
 // What is left out, undefined or not valid is not in the result. The schema
 // of the game rejects invalid options of a game file; a game that the app
 // loaded was not checked, so its mistakes are skipped here instead of failing
@@ -59,10 +59,13 @@ export const cleanOptions = (layer) => {
   const dpi = given.png?.dpi;
   if (Number.isInteger(dpi) && dpi >= 1 && dpi <= MAX_DPI) out.png = { dpi };
 
+  const cards = {};
   const bleed = given.cards?.bleed;
   if (Number.isFinite(bleed) && bleed >= 0 && bleed <= MAX_CARD_BLEED) {
-    out.cards = { bleed };
+    cards.bleed = bleed;
   }
+  if (typeof given.cards?.split === "boolean") cards.split = given.cards.split;
+  if (Object.keys(cards).length > 0) out.cards = cards;
 
   const b18 = {};
   if (isText(given.b18?.version)) b18.version = given.b18.version;
@@ -86,7 +89,7 @@ const merge = (low, high) => ({
 //   defaults  the defaults of the caller, on top of DEFAULTS
 // Returns every option: { formats, docs, layouts, background,
 // variation,
-// png: { dpi }, b18: { version, author }, cards: { bleed } }
+// png: { dpi }, b18: { version, author }, cards: { bleed, split } }
 export const resolveExportOptions = ({ game, user, defaults } = {}) => {
   const options = [defaults, game, user]
     .map(cleanOptions)

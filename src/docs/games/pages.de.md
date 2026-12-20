@@ -129,7 +129,9 @@ links nach rechts:
   das Spiel mehrere definiert. Die Auswahl steht als `variation` in der Adresse,
   `?variation=1` ist also die zweite.
 - Auf der Seite Karten blendet ein **Filter**-Menü eine Kartenart aus:
-  Privatgesellschaften, Aktien, Züge oder Zahlenkarten.
+  Privatgesellschaften, Aktien, Züge oder Zahlenkarten. Der Filter steht in der
+  Adresse, daher bleibt er beim Export der Seite als PDF (siehe
+  [PDF-Ausgabe](/docs/output/pdf)) erhalten.
 - Auf den Seiten Karte, Aktienmarkt, Par und Einnahmen teilt der Schalter **Auf
   Seiten aufteilen** (`n`) die Seite zum Drucken auf Papier auf, siehe
   [Ein Spiel drucken](/docs).

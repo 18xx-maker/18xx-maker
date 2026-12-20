@@ -580,6 +580,56 @@ describe("export button", () => {
     ).not.toBeInTheDocument();
   });
 
+  it("exports the page on screen as a pdf with its filters", async () => {
+    const { user } = renderApp("/games/18Test/cards?hidePrivates=true");
+    await screen.findByTestId("game-18Test-cards");
+
+    await openExport(user);
+    await user.click(
+      await screen.findByRole("menuitem", {
+        name: "Export this page as a pdf document",
+      }),
+    );
+
+    expect(api.export).toHaveBeenCalledTimes(1);
+    expect(requested().single).toBe(true);
+    expect(requested().jobs).toHaveLength(1);
+    expect(requested().jobs[0]).toMatchObject({
+      format: "pdf",
+      doc: { query: { hidePrivates: "true" } },
+    });
+    expect(requested().jobs[0].doc.route).toMatch(/\/cards$/);
+  });
+
+  it("has no page export on a page that does not print", async () => {
+    const { user } = renderApp("/games/18Test");
+    await screen.findByTestId("game-18Test");
+
+    await openExport(user);
+    await screen.findByRole("menuitem", { name: "Export options" });
+    expect(
+      screen.queryByRole("menuitem", {
+        name: "Export this page as a pdf document",
+      }),
+    ).not.toBeInTheDocument();
+  });
+
+  it("exports the page with the c key", async () => {
+    const { user } = renderApp("/games/18Test/cards?hidePrivates=true");
+    await screen.findByTestId("game-18Test-cards");
+
+    await openExport(user);
+    await screen.findByRole("menuitem", { name: "Export options" });
+    await user.keyboard("c");
+
+    expect(api.export).toHaveBeenCalledTimes(1);
+    expect(requested().single).toBe(true);
+    expect(requested().jobs[0]).toMatchObject({
+      format: "pdf",
+      doc: { query: { hidePrivates: "true" } },
+    });
+  });
+
   it("alerts when the main process fails to export", async () => {
     api.export.mockRejectedValueOnce(new Error("No windows"));
     const { user, store } = renderApp("/games/18Test/map");

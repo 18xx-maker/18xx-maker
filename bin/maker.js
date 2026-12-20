@@ -93,6 +93,11 @@ program
     "the bleed around each single card PNG, in units of 1/100 inch, up to 50 (default: 0, 0 turns it off)",
   )
   .option(
+    "--split-cards",
+    "a cards PDF for each type of card: privates, shares, trains and player numbers",
+  )
+  .option("--no-split-cards", "one cards PDF for every card (default)")
+  .option(
     "--assets <folder>",
     "a folder with icons, logos and trains folders of custom images (default: <game>.assets next to the game file)",
   )

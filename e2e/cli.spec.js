@@ -220,6 +220,26 @@ test.describe("maker export 18Test", () => {
     );
   });
 
+  test("writes a cards pdf for each type with --split-cards", () => {
+    const result = maker(
+      out,
+      "18Test",
+      "--format",
+      "pdf",
+      "--docs",
+      "cards",
+      "--split-cards",
+    );
+    expect(result.status, result.stderr).toBe(0);
+
+    expect(fs.readdirSync(path.join(out, "18Test/pdf")).sort()).toEqual([
+      "18test-cards-miniEuroDie-numbers.pdf",
+      "18test-cards-miniEuroDie-privates.pdf",
+      "18test-cards-miniEuroDie-shares.pdf",
+      "18test-cards-miniEuroDie-trains.pdf",
+    ]);
+  });
+
   // The alpha of the top left pixel of the map, a tile and a token
   const corners = async (page, ...flags) => {
     const result = maker(

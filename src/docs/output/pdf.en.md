@@ -31,6 +31,21 @@ folder for each of `pdf`, `png` and `svg` in it, the same as the command line.
 When the export is complete the app will open the resulting folder if the
 _Open the folder after exporting_ setting is on.
 
+The _Export this page as a pdf document_ entry (key `c`) is only on the pages of
+the loaded game that print: the pages of the page menu and the pages of a single
+card, charter, tile or token. It exports the page you are looking at, with its
+address parameters, so the filter of the cards page (privates, shares, trains or
+number cards) carries over, and asks for a file name in a save dialog. In a web
+browser, print the page and choose _Save as PDF_ for the same result.
+
+To get a pdf for each type of card, turn on _Split cards by type_ in the _Export
+options_ panel (it needs PDF and Cards to be chosen), or set `cards.split` or
+use `--split-cards` (see [Export options](/docs/games/exports)). The cards sheet
+then becomes one pdf for each type the game has, in the order privates, shares,
+trains and numbers, named for example `<game>-cards-privates.pdf` (with every
+layout, `<game>-cards-<layout>-privates.pdf`). It is off by default, and single
+card PNG images, SVG images and Board18 boxes are the same either way.
+
 ## Command Line
 
 > [!IMPORTANT]
@@ -103,6 +118,9 @@ render
         ├── shikoku-1889-tiles-die.pdf
         └── shikoku-1889-tokens.pdf
 ```
+
+The command line always puts the layout in the name of a card file, for
+example `18test-cards-miniEuroDie-privates.pdf` with `--split-cards`.
 
 Each format has its own folder in the game folder: PDFs are in `pdf`, PNGs
 in `png` and SVGs in `svg`. The files are named after the game's title (the same names the app uses), the

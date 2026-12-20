@@ -490,7 +490,7 @@ describe("validate", () => {
           layouts: "current",
           variation: 0,
           png: { dpi: 300 },
-          cards: { bleed: 12.5 },
+          cards: { bleed: 12.5, split: true },
           b18: { version: "2.0", author: "Me" },
         }),
       );
@@ -531,6 +531,7 @@ describe("validate", () => {
         "#/exports/cards/bleed",
         /should be 0 at minimum/,
       ],
+      [{ cards: { split: "yes" } }, "#/exports/cards/split", /boolean/i],
       [{ cards: { color: "red" } }, "#/exports/cards", /color/i],
       [{ formats: ["gif"] }, "#/exports/formats/0", /one of/i],
       [{ formats: [] }, "#/exports/formats", /at least 1/i],
