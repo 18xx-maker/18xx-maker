@@ -5,6 +5,7 @@ import { validateRequest } from "@/export/service.js";
 import {
   exportDefaults,
   exportPages,
+  exportablePage,
   planExport,
   planSingle,
 } from "@/util/exportPlan";
@@ -221,6 +222,33 @@ describe("planExport with the exports of a game", () => {
     expect(sizes(user)).toEqual(sizes(user).map(() => ({})));
   });
 
+  it("splits the cards sheet by type with the user's option or the game's", () => {
+    const names = (request) => paths(request).filter((p) => /cards/.test(p));
+    const user = planExport(game, layers(), {
+      formats: ["pdf"],
+      docs: ["cards"],
+      cardSplit: true,
+    });
+    expect(names(user)).toEqual([
+      "pdf/18test-cards-privates.pdf",
+      "pdf/18test-cards-shares.pdf",
+      "pdf/18test-cards-trains.pdf",
+      "pdf/18test-cards-numbers.pdf",
+    ]);
+    const splitting = { ...game, exports: { cards: { split: true } } };
+    const fromGame = planExport(splitting, layers(), {
+      formats: ["pdf"],
+      docs: ["cards"],
+    });
+    expect(names(fromGame)).toEqual(names(user));
+    const off = planExport(splitting, layers(), {
+      formats: ["pdf"],
+      docs: ["cards"],
+      cardSplit: false,
+    });
+    expect(names(off)).toEqual(["pdf/18test-cards.pdf"]);
+  });
+
   it("takes what the user chose over the game", () => {
     const request = planExport(
       exporting({ formats: ["png"], docs: ["map"], png: { dpi: 100 } }),
@@ -317,6 +345,7 @@ describe("planExport with the exports of a game", () => {
       variation: null,
       dpi: 120,
       cardBleed: 0,
+      cardSplit: false,
       b18: { version: "4", author: "Game" },
     });
   });
@@ -382,6 +411,30 @@ describe("planExport with the exports of a game", () => {
     );
 
     expect(request.dpi).toBe(120);
+  });
+});
+
+describe("exportablePage", () => {
+  it.each([
+    "/games/18Test/cards",
+    "/games/18Test/map",
+    "/games/18Test/cards/train/0",
+    "/games/18Test/charters/1",
+    "/games/18Test/tiles/57",
+    "/games/18Test/tokens/0",
+  ])("is true for %s", (pathname) => {
+    expect(exportablePage(pathname, "18Test")).toBe(true);
+  });
+
+  it.each([
+    ["/games/18Test", "18Test"],
+    ["/games/18Test/problems", "18Test"],
+    ["/games/18Test/history", "18Test"],
+    ["/games/18Test/b18/map", "18Test"],
+    ["/games/1889/map", "18Test"],
+    ["/docs", "18Test"],
+  ])("is false for %s", (pathname, slug) => {
+    expect(exportablePage(pathname, slug)).toBe(false);
   });
 });
 

@@ -35,6 +35,25 @@ und `svg`, genau wie in der Kommandozeile. Nach Abschluss des Exports öffnet di
 App den entstandenen Ordner, wenn die Einstellung _Ordner nach dem Export
 öffnen_ aktiv ist.
 
+Der Eintrag _Diese Seite als PDF-Dokument exportieren_ (Taste `c`) ist nur auf
+den druckbaren Seiten des geladenen Spiels vorhanden: den Seiten des
+Seitenmenüs und den Seiten einer einzelnen Karte, eines Charters, einer Kachel
+oder eines Tokens. Er exportiert die Seite, die du gerade siehst, mit den
+Parametern ihrer Adresse, sodass der Filter der Kartenseite
+(Privatgesellschaften, Aktien, Züge oder Zahlenkarten) erhalten bleibt, und
+fragt in einem Speichern-Dialog nach einem Dateinamen. In einem Webbrowser
+erreichst du dasselbe, indem du die Seite druckst und _Als PDF speichern_
+wählst.
+
+Für ein PDF je Kartenart schaltest du im Panel _Exportoptionen_ _Karten nach Typ
+aufteilen_ ein (dafür müssen PDF und Karten gewählt sein), setzt `cards.split`
+oder verwendest `--split-cards` (siehe [Exportoptionen](/docs/games/exports)).
+Der Kartenbogen wird dann zu einem PDF für jede Art, die das Spiel hat, in der
+Reihenfolge Privatgesellschaften, Aktien, Züge und Nummern, zum Beispiel
+`<game>-cards-privates.pdf` (mit jedem Layout `<game>-cards-<layout>-privates.pdf`).
+Die Option ist standardmäßig aus, und PNG-Bilder einzelner Karten, SVG-Bilder
+und Board18-Boxen sind in beiden Fällen gleich.
+
 ## Kommandozeile
 
 > [!IMPORTANT]
@@ -112,6 +131,9 @@ render
         ├── shikoku-1889-tiles-die.pdf
         └── shikoku-1889-tokens.pdf
 ```
+
+Die Kommandozeile setzt das Layout immer in den Namen einer Kartendatei, zum
+Beispiel `18test-cards-miniEuroDie-privates.pdf` mit `--split-cards`.
 
 Jedes Format hat einen eigenen Ordner im Spielordner: PDFs in `pdf`, PNGs in
 `png` und SVGs in `svg`. Die Dateien werden nach dem Titel des Spiels benannt (dieselben Namen wie in der

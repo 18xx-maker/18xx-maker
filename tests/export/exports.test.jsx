@@ -43,6 +43,7 @@ vi.mock("@/data", async (importOriginal) => {
           formats: ["png", "b18"],
           docs: ["map", "cards"],
           layouts: "all",
+          cards: { split: true },
           png: { dpi: 150 },
           b18: { version: "3.0", author: "The Designer" },
         },
@@ -107,6 +108,9 @@ describe("export options of a game with exports", () => {
     expect(checked.sort()).toEqual(["export-doc-cards", "export-doc-map"]);
     expect(
       within(panel).getByRole("switch", { name: "Every layout of a sheet" }),
+    ).toBeChecked();
+    expect(
+      within(panel).getByRole("switch", { name: "Split cards by type" }),
     ).toBeChecked();
     expect(within(panel).getByLabelText("PNG resolution (dpi)")).toHaveValue(
       150,

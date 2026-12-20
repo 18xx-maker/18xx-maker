@@ -107,3 +107,12 @@ gestrichelten (`dashed`) Rands, halte die Striche also länger als die Dicke.
   ]
 }
 ```
+
+Eine `side` kann auch eine Liste von Seiten sein. Der Rand wird auf jeder
+angegebenen Seite gezeichnet, so umrandet dieses Beispiel das ganze Feld:
+
+```json
+{
+  "borders": [{ "side": [1, 2, 3, 4, 5, 6], "color": "blue", "strokeWidth": 4 }]
+}
+```

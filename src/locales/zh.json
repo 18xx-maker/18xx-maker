@@ -679,6 +679,7 @@
     "allPng": "将游戏导出为 PNG 图片",
     "allSvg": "将游戏导出为 SVG 图片",
     "b18": "将游戏导出为 Board18 游戏盒",
+    "pagePdf": "将此页面导出为 PDF 文档",
     "options": "导出选项",
     "optionsTitle": "导出 {{title}}",
     "optionsDescription": "选择要导出的文件。这些选项默认取自游戏文件中的导出设置,点击“重置”可恢复。Board18 游戏盒始终每个单位使用一个像素。",
@@ -693,6 +694,8 @@
     "documents": "文档",
     "documentsDescription": "仅适用于 PDF、PNG 和 SVG 文件。",
     "allLayouts": "页面的每一种布局",
+    "splitCards": "按类型拆分卡牌",
+    "splitCardsDescription": "每种类型一个卡牌 PDF：私有公司、股票、火车和数字牌。",
     "background": "图片背景",
     "backgroundDescription": "适用于地图、股市、发行价、收益和地块清单的 PNG 图片,默认为白色。其他 PNG 图片(背景、卡牌、公司执照、标记和地块)始终是透明的。Board18 的地图和股市始终为白色,其标记和地块为透明。SVG 图片始终是透明的。",
     "transparent": "透明",
@@ -1933,7 +1936,7 @@
     "key": "按键",
     "use": "用途",
     "notes": "备注",
-    "exportMenu": "打开导出菜单后:s 导出 SVG,o 打开导出选项。在应用中,p 导出 PDF,n 导出 PNG,b 导出 Board18 文件。",
+    "exportMenu": "打开导出菜单后:s 导出 SVG,o 打开导出选项。在应用中,p 导出 PDF,n 导出 PNG,b 导出 Board18 文件,c 将当前页面导出为 PDF。",
     "keys": {
       "escape": {
         "use": "返回:先关闭编辑面板或配置面板,再从编辑页面返回游戏页面,最后回到首页",

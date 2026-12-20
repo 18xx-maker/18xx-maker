@@ -302,6 +302,11 @@ describe("rotateHex", () => {
     expect(Object.keys(next)).toEqual(Object.keys(hex));
   });
 
+  it("turns every side of a border on several sides", () => {
+    const multi = { borders: [{ side: [5, 6], color: "red" }] };
+    expect(rotateHex(multi, 1).borders[0].side).toEqual([6, 1]);
+  });
+
   it("is undone by the opposite turn", () => {
     expect(rotateHex(rotateHex(hex, 2), -2)).toEqual(hex);
     expect(rotateHex(hex, 7)).toEqual(rotateHex(hex, 1));
@@ -334,6 +339,7 @@ describe("geometry", () => {
     expect(at.y).toBeCloseTo(0, 3);
     const side = elementPoint("borders", { side: 1 }, 0);
     expect(side.y).toBeCloseTo(75, 3);
+    expect(elementPoint("borders", { side: [1, 3] }, 0)).toEqual(side);
     const track = elementPoint("track", { side: 1, type: "straight" }, 0);
     expect(track.x).toBeCloseTo(0, 3);
     expect(track.y).toBeCloseTo(0, 3);

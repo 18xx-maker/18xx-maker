@@ -18,7 +18,7 @@ describe("resolveExportOptions", () => {
       background: "white",
       png: { dpi: 300 },
       b18: { version: "1.0" },
-      cards: { bleed: 0 },
+      cards: { bleed: 0, split: false },
     });
     expect(DEFAULTS.png.dpi).toBe(MAX_DPI);
   });
@@ -33,7 +33,7 @@ describe("resolveExportOptions", () => {
       background: "transparent",
       png: { dpi: 300 },
       b18: { version: "1.0", author: "Me" },
-      cards: { bleed: 0 },
+      cards: { bleed: 0, split: false },
     });
   });
 
@@ -46,7 +46,7 @@ describe("resolveExportOptions", () => {
       variation: 1,
       png: { dpi: 150 },
       b18: { version: "2.0", author: "Game" },
-      cards: { bleed: 12.5 },
+      cards: { bleed: 12.5, split: false },
     };
 
     expect(resolveExportOptions({ game })).toEqual(game);
@@ -60,7 +60,7 @@ describe("resolveExportOptions", () => {
           background: "transparent",
           png: { dpi: 72 },
           b18: { author: "User" },
-          cards: { bleed: 0 },
+          cards: { bleed: 0, split: false },
         },
       }),
     ).toEqual({
@@ -71,7 +71,7 @@ describe("resolveExportOptions", () => {
       variation: 1,
       png: { dpi: 72 },
       b18: { version: "2.0", author: "User" },
-      cards: { bleed: 0 },
+      cards: { bleed: 0, split: false },
     });
   });
 
@@ -130,29 +130,32 @@ describe("resolveExportOptions", () => {
       background: "white",
       png: { dpi: 300 },
       b18: { version: "1.0" },
-      cards: { bleed: 0 },
+      cards: { bleed: 0, split: false },
     });
   });
 });
 
 describe("card bleed", () => {
   it("is none by default and set by a game or the user, the user winning", () => {
-    expect(resolveExportOptions().cards).toEqual({ bleed: 0 });
+    expect(resolveExportOptions().cards).toEqual({
+      bleed: 0,
+      split: false,
+    });
     expect(
       resolveExportOptions({ game: { cards: { bleed: 12.5 } } }).cards,
-    ).toEqual({ bleed: 12.5 });
+    ).toEqual({ bleed: 12.5, split: false });
     expect(
       resolveExportOptions({
         game: { cards: { bleed: 12.5 } },
         user: { cards: { bleed: 0 } },
       }).cards,
-    ).toEqual({ bleed: 0 });
+    ).toEqual({ bleed: 0, split: false });
     expect(
       resolveExportOptions({
         game: { cards: { bleed: 12.5 } },
         user: { cards: { bleed: undefined } },
       }).cards,
-    ).toEqual({ bleed: 12.5 });
+    ).toEqual({ bleed: 12.5, split: false });
   });
 
   it("skips a bleed that is not valid", () => {
@@ -161,12 +164,13 @@ describe("card bleed", () => {
         resolveExportOptions({ game: { cards: { bleed } } }).cards,
       ).toEqual({
         bleed: 0,
+        split: false,
       });
     }
     expect(
       resolveExportOptions({ game: { cards: { bleed: MAX_CARD_BLEED } } })
         .cards,
-    ).toEqual({ bleed: MAX_CARD_BLEED });
+    ).toEqual({ bleed: MAX_CARD_BLEED, split: false });
   });
 });
 
@@ -231,5 +235,32 @@ describe("the schema of the exports field", () => {
     };
     walk(gameSchema.properties.exports, "exports");
     expect(missing).toEqual([]);
+  });
+});
+
+describe("card split", () => {
+  it("is off by default and set by a game or the user, the user winning", () => {
+    expect(resolveExportOptions({}).cards.split).toBe(false);
+    expect(
+      resolveExportOptions({ game: { cards: { split: true } } }).cards.split,
+    ).toBe(true);
+    expect(
+      resolveExportOptions({
+        game: { cards: { split: true } },
+        user: { cards: { split: false } },
+      }).cards.split,
+    ).toBe(false);
+    expect(
+      resolveExportOptions({
+        game: { cards: { bleed: 10 } },
+        user: { cards: { split: true } },
+      }).cards,
+    ).toEqual({ bleed: 10, split: true });
+  });
+
+  it("skips a split that is not a boolean", () => {
+    for (const split of ["yes", 1, null]) {
+      expect(cleanOptions({ cards: { split } }).cards).toBeUndefined();
+    }
   });
 });

@@ -27,7 +27,7 @@
 | 城镇、中心城镇、繁荣城镇 | name                                 |                           |
 | 地图外收益               | name、revenues、rows                 |                           |
 | 标签                     | label、size、color                   |                           |
-| 边界                     | color、dashed、width                 | 选择所在边的绘图          |
+| 边界                     | color、dashed、width                 | 选择一条或多条边的绘图    |
 | 分隔线、隧道入口         |                                      | 选择所在边的绘图          |
 | 数值、名称、路线奖励     | 文本或数字                           |                           |
 | 图标                     | width、noCircle                      | 18xx Maker 所有图标的列表 |
