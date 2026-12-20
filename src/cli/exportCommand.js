@@ -197,6 +197,9 @@ const flagOptions = (opts) => {
   if (opts.cardBleed !== undefined) {
     user.cards = { bleed: parseCardBleed(opts.cardBleed) };
   }
+  if (opts.splitCards !== undefined) {
+    user.cards = { ...user.cards, split: opts.splitCards };
+  }
   if (opts.b18Version || opts.b18Author) {
     user.b18 = { version: opts.b18Version, author: opts.b18Author };
   }
@@ -212,6 +215,7 @@ const flagOptions = (opts) => {
 //   config      a config file
 //   dpi         of the pngs, 1 to 300 (an svg has none)
 //   cardBleed   the bleed of the single card pngs, in units
+//   splitCards  true for a cards pdf for each type of card, false for one
 //   out         the folder the folder of the game goes in, with a folder
 //               for each of pdf, png and svg in it
 //   jobs        how many files are captured at the same time
@@ -329,6 +333,7 @@ const command = async (game, opts = {}) => {
             selectDocs(
               documents(gameDef, config, exportData, {
                 cardBleed: options.cards.bleed,
+                cardSplit: options.cards.split,
               }),
               { docs, variation },
             ),

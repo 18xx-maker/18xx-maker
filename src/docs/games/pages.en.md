@@ -119,7 +119,8 @@ The toolbar at the top left of every game page is not printed. From left to righ
   game defines several. The choice is in the address as `variation`, so
   `?variation=1` is the second one.
 - On the cards page a **Filter** menu hides a kind of card: privates, shares,
-  trains or number cards.
+  trains or number cards. The filter is in the address, so exporting the page as
+  a pdf (see [PDF Output](/docs/output/pdf)) keeps it.
 - On the map, market, par and revenue pages the **Paginate** switch (`n`) splits
   the page for printing on paper, see [Printing a game](/docs).
 

@@ -416,6 +416,53 @@ describe("export options", () => {
     expect(names).not.toContain("pdf/18test-cards-free.pdf");
   });
 
+  it("splits the cards by type when asked", async () => {
+    const { user, panel } = await openOptions();
+    const split = within(panel).getByRole("switch", {
+      name: "Split cards by type",
+    });
+    expect(split).not.toBeChecked();
+    await user.click(split);
+    await user.click(exportButton(panel));
+
+    await waitFor(() => expect(api.export).toHaveBeenCalledTimes(1));
+    const names = requested().jobs.map(({ path }) => path);
+    for (const type of ["privates", "shares", "trains", "numbers"]) {
+      expect(names).toContain(`pdf/18test-cards-${type}.pdf`);
+    }
+    expect(names).not.toContain("pdf/18test-cards.pdf");
+  });
+
+  it("only splits the cards of a pdf export with cards", async () => {
+    const { user, panel } = await openOptions();
+    const split = within(panel).getByRole("switch", {
+      name: "Split cards by type",
+    });
+    expect(split).toBeEnabled();
+    await user.click(checkbox(panel, "Cards"));
+    expect(split).toBeDisabled();
+    await user.click(checkbox(panel, "Cards"));
+    expect(split).toBeEnabled();
+    await user.click(checkbox(panel, "PNG images"));
+    await user.click(checkbox(panel, "PDF documents"));
+    expect(split).toBeDisabled();
+  });
+
+  it("puts the split switch back to its start value on reset", async () => {
+    const { user, panel } = await openOptions();
+    const split = within(panel).getByRole("switch", {
+      name: "Split cards by type",
+    });
+    await user.click(split);
+    expect(split).toBeChecked();
+    await user.click(
+      within(panel).getByRole("button", {
+        name: "Reset to the game's options",
+      }),
+    );
+    expect(split).not.toBeChecked();
+  });
+
   it("needs a Board18 version and author for a box", async () => {
     const { user, panel } = await openOptions();
     await user.click(checkbox(panel, "Board18 box"));

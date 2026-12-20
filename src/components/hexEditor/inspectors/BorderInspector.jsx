@@ -6,11 +6,11 @@ import { setElementKey } from "@/components/hexEditor/hexModel";
 import { Inspector } from "@/components/hexEditor/inspectors/parts";
 import { SchemaFormContext } from "@/components/schemaForm/SchemaField";
 
-// A colored border on one side of the hex
+// A colored border on one side of the hex, or on several
 const BorderInspector = ({ elementKey, index, element, orientation }) => {
   const { t } = useTranslation();
   const form = useContext(SchemaFormContext);
-  const side = Number.isInteger(element?.side) ? [element.side] : [];
+  const side = [element?.side].flat().filter(Number.isInteger);
 
   return (
     <Inspector
@@ -24,11 +24,17 @@ const BorderInspector = ({ elementKey, index, element, orientation }) => {
           label={t("hexEditor.form.borderSide")}
           sideLabel={(n) => t("hexEditor.form.sideN", { side: n })}
           value={side}
-          max={1}
+          max={6}
           orientation={orientation}
-          onChange={([next]) =>
+          onChange={(next) =>
             form.edit((g) => ({
-              hex: setElementKey(g.hex, elementKey, index, "side", next),
+              hex: setElementKey(
+                g.hex,
+                elementKey,
+                index,
+                "side",
+                next.length > 1 ? next : next[0],
+              ),
             }))
           }
         />

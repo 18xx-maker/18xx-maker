@@ -51,7 +51,7 @@ Some elements have a control that fits them better than a field:
 | Town, center town, boomtown    | name                                   |                                         |
 | Offboard revenue               | name, revenues, rows                   |                                         |
 | Label                          | label, size, color                     |                                         |
-| Border                         | color, dashed, width                   | a drawing to pick its side              |
+| Border                         | color, dashed, width                   | a drawing to pick one or more sides     |
 | Divide, tunnel entrance        |                                        | a drawing to pick its side              |
 | Value, name, route bonus       | the text or the number                 |                                         |
 | Icon                           | width, no circle                       | a list of the icons that 18xx Maker has |

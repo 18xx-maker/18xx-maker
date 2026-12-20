@@ -348,6 +348,34 @@ describe("export options", () => {
     expect(files()).toEqual([`18test-cards-${defaultConfig.cards.layout}.pdf`]);
   });
 
+  it("--split-cards has a cards pdf for each type of card", async () => {
+    await exportCommand("18Test", { docs: "cards", splitCards: true });
+
+    const layout = defaultConfig.cards.layout;
+    expect(files()).toEqual(
+      ["numbers", "privates", "shares", "trains"].map(
+        (type) => `18test-cards-${layout}-${type}.pdf`,
+      ),
+    );
+    expect(urls().some((url) => url.includes("hidePrivates=true"))).toBe(true);
+  });
+
+  it("--no-split-cards has one sheet over a game that splits", async () => {
+    const file = gameFile("split.json", {
+      info: { title: "Mine" },
+      exports: { cards: { split: true } },
+    });
+    const dir = path.join(tmp, "render/split");
+    await exportCommand(file, { docs: "cards" });
+    expect(files(dir)).toHaveLength(4);
+
+    fs.rmSync(dir, { recursive: true });
+    await exportCommand(file, { docs: "cards", splitCards: false });
+    expect(files(dir)).toEqual([
+      `mine-cards-${defaultConfig.cards.layout}.pdf`,
+    ]);
+  });
+
   it("--config changes the config of the export and of the page", async () => {
     fs.writeFileSync(
       "config.json",

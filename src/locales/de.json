@@ -678,6 +678,7 @@
     "allPng": "Spiel als PNG-Bilder exportieren",
     "allSvg": "Spiel als SVG-Bilder exportieren",
     "b18": "Spiel als Board18-Box exportieren",
+    "pagePdf": "Diese Seite als PDF-Dokument exportieren",
     "options": "Exportoptionen",
     "optionsTitle": "{{title}} exportieren",
     "optionsDescription": "Wähle die Dateien aus, die exportiert werden sollen. Die Optionen starten mit den Exporteinstellungen der Spieldatei, und „Zurücksetzen“ stellt sie wieder her. Board18-Boxen verwenden immer einen Pixel pro Einheit.",
@@ -692,6 +693,8 @@
     "documents": "Dokumente",
     "documentsDescription": "Nur für PDF-, PNG- und SVG-Dateien.",
     "allLayouts": "Jedes Layout eines Bogens",
+    "splitCards": "Karten nach Typ aufteilen",
+    "splitCardsDescription": "Ein Karten-PDF für jeden Typ: Privatgesellschaften, Aktien, Züge und Zahlenkarten.",
     "background": "Bildhintergrund",
     "backgroundDescription": "Für die PNG-Bilder von Karte, Aktienmarkt, Par-Tabelle, Einnahmentabelle und Plättchenübersicht, standardmäßig weiß. Die übrigen PNG-Bilder (Hintergrund, Karten, Gesellschaftskarten, Token und Plättchen) sind immer transparent. Board18-Karten und -Aktienmärkte sind immer weiß, ihre Token und Plättchen transparent. SVG-Bilder sind immer transparent.",
     "transparent": "Transparent",
@@ -1766,7 +1769,7 @@
     "key": "Taste",
     "use": "Verwendung",
     "notes": "Hinweise",
-    "exportMenu": "Bei geöffnetem Exportmenü: s exportiert SVGs und o öffnet die Exportoptionen. In der App exportiert p PDFs, n PNGs und b eine Board18-Datei.",
+    "exportMenu": "Bei geöffnetem Exportmenü: s exportiert SVGs und o öffnet die Exportoptionen. In der App exportiert p PDFs, n PNGs, b eine Board18-Datei und c die angezeigte Seite als PDF.",
     "keys": {
       "escape": {
         "use": "Zurück: schließt zuerst das Bearbeitungs- oder Konfigurationspanel, verlässt dann die Bearbeitungsseite und wechselt zur Spielseite, dann zur Startseite",
