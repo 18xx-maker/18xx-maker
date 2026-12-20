@@ -1,5 +1,25 @@
 # Changelog
 
+## [1.0.0-beta.150](https://github.com/18xx-maker/18xx-maker/compare/v1.0.0-beta.149...v1.0.0-beta.150) (2026-12-20)
+
+
+### :tada: Features
+
+* **export:** export a page as pdf and split cards by type ([#1126](https://github.com/18xx-maker/18xx-maker/issues/1126)) ([87c95ef](https://github.com/18xx-maker/18xx-maker/commit/87c95efb7f36d5932d21b93eea83198deb058a53))
+
+## [1.0.0-beta.149](https://github.com/18xx-maker/18xx-maker/compare/v1.0.0-beta.148...v1.0.0-beta.149) (2026-12-14)
+
+
+### :tada: Features
+
+* **tiles:** accept a list of sides on a border ([#1125](https://github.com/18xx-maker/18xx-maker/issues/1125)) ([e9ac2bc](https://github.com/18xx-maker/18xx-maker/commit/e9ac2bcabaf99c9a3d80556c401d433facb3a03d))
+
+
+### :package: Build System
+
+* **deps:** bump cross-spawn from 7.0.6 to 7.1.2 in the npm_and_yarn group across 1 directory ([#1124](https://github.com/18xx-maker/18xx-maker/issues/1124)) ([ce9d357](https://github.com/18xx-maker/18xx-maker/commit/ce9d357a0ceb4b4023032df407c74889af43f0f8))
+* **deps:** bump tar from 7.5.22 to 7.5.24 in the npm_and_yarn group across 1 directory ([#1122](https://github.com/18xx-maker/18xx-maker/issues/1122)) ([9672dac](https://github.com/18xx-maker/18xx-maker/commit/9672daccc154feebdeed34fd47bde5fde584f11e))
+
 ## [1.0.0-beta.148](https://github.com/18xx-maker/18xx-maker/compare/v1.0.0-beta.147...v1.0.0-beta.148) (2026-11-30)
 
 

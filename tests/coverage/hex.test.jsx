@@ -46,6 +46,28 @@ describe("Hex", () => {
     expect(all(svg, "path")[1]).toHaveAttribute("fill", gmt.track);
   });
 
+  it("draws a border on a list of sides as one border per side", async () => {
+    const border = { color: "violet", width: 15 };
+    const list = await drawSvg(
+      <HexTile
+        hex={{ color: "plain", borders: [{ ...border, side: [1, 3] }] }}
+      />,
+    );
+    const separate = await drawSvg(
+      <HexTile
+        hex={{
+          color: "plain",
+          borders: [
+            { ...border, side: 1 },
+            { ...border, side: 3 },
+          ],
+        }}
+      />,
+    );
+    expect(all(list, "path")).toHaveLength(2);
+    expect(list.innerHTML).toBe(separate.innerHTML);
+  });
+
   it("draws medium cities over their borders", async () => {
     const svg = await drawSvg(
       <HexTile hex={{ color: "yellow", mediumCities: [{}] }} />,

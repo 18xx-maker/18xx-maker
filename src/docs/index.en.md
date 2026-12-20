@@ -57,12 +57,16 @@ Its menu has these entries:
 - Export game as pdf documents
 - Export game as png images
 - Export game as a Board18 box
+- Export this page as a pdf document
 - Export options
 
 The full game entries ask you to pick a folder on your file system and will
 write all files into it. With the _Open the folder after exporting_ setting on, the app opens the folder when it's done. The Board18
-entry puts a zip file and the files in it in the folder. To export one page,
-use _Export options_ and choose the documents you want.
+entry puts a zip file and the files in it in the folder. _Export this page as a
+pdf document_ writes just the page you are looking at (or press `c` with the
+menu open) and asks for a file name. It keeps the filters in the
+page's URL, such as the Cards filter, so you can export only the types of cards
+you want.
 
 A progress alert is shown while an export runs. A full export started from the
 _Export options_ panel can be cancelled there; files that were already written
@@ -79,6 +83,8 @@ makes:
   and PNG files.
 - **Every layout of a sheet:** a file for each layout of the cards, tiles and
   tokens, instead of only the layout of your config.
+- **Split cards by type:** a cards PDF for each type: privates, shares, trains
+  and number cards, instead of one PDF for all of them.
 - **Map variation:** one variation or every variation, for games with more than
   one map.
 - **PNG resolution:** from 1 to 300 dpi. 300 is the default and the maximum.

@@ -458,6 +458,21 @@ describe("validate", () => {
     it.each([["4"], [0], [-3]])("rejects strokeWidth %j", (strokeWidth) => {
       expect(run(withBorder({ strokeWidth })).code).not.toBe(0);
     });
+
+    it("accepts a side", () => {
+      expect(run(withBorder({ side: 2 })).code).toBe(0);
+    });
+
+    it("accepts a list of sides", () => {
+      expect(run(withBorder({ side: [1, 2, 3] })).code).toBe(0);
+    });
+
+    it.each([[[]], [[1, 7]], [[2, 2]], [[0]], ["1"]])(
+      "rejects side %j",
+      (side) => {
+        expect(run(withBorder({ side })).code).not.toBe(0);
+      },
+    );
   });
 
   describe("the exports of a game", () => {
@@ -475,7 +490,7 @@ describe("validate", () => {
           layouts: "current",
           variation: 0,
           png: { dpi: 300 },
-          cards: { bleed: 12.5 },
+          cards: { bleed: 12.5, split: true },
           b18: { version: "2.0", author: "Me" },
         }),
       );
@@ -516,6 +531,7 @@ describe("validate", () => {
         "#/exports/cards/bleed",
         /should be 0 at minimum/,
       ],
+      [{ cards: { split: "yes" } }, "#/exports/cards/split", /boolean/i],
       [{ cards: { color: "red" } }, "#/exports/cards", /color/i],
       [{ formats: ["gif"] }, "#/exports/formats/0", /one of/i],
       [{ formats: [] }, "#/exports/formats", /at least 1/i],

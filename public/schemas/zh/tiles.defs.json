@@ -23,7 +23,18 @@
       "items": {
         "type": "object",
         "properties": {
-          "side": { "$ref": "#/definitions/side" },
+          "side": {
+            "description": "边界所在的六边形边,1 到 6。填写边的列表会在每一条边上绘制相同的边界。",
+            "oneOf": [
+              { "$ref": "#/definitions/side" },
+              {
+                "type": "array",
+                "items": { "$ref": "#/definitions/side" },
+                "minItems": 1,
+                "uniqueItems": true
+              }
+            ]
+          },
           "dashed": { "type": "boolean", "enum": [true] },
           "color": { "type": "string" },
           "width": { "type": "number" },
