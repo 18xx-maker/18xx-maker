@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.0-beta.150](https://github.com/18xx-maker/18xx-maker/compare/v1.0.0-beta.149...v1.0.0-beta.150) (2026-12-20)
+
+
+### :tada: Features
+
+* **export:** export a page as pdf and split cards by type ([#1126](https://github.com/18xx-maker/18xx-maker/issues/1126)) ([87c95ef](https://github.com/18xx-maker/18xx-maker/commit/87c95efb7f36d5932d21b93eea83198deb058a53))
+
 ## [1.0.0-beta.149](https://github.com/18xx-maker/18xx-maker/compare/v1.0.0-beta.148...v1.0.0-beta.149) (2026-12-14)
 
 
