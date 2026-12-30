@@ -2598,6 +2598,12 @@ export default {
               { dups: 1, flip: true },
               { dups: 1, flip: true },
               { dups: 1, flip: true },
+              { dups: 1, flip: true },
+              { dups: 1, flip: true },
+              { dups: 1, flip: true },
+              { dups: 1, flip: true },
+              { dups: 1, flip: true },
+              { dups: 1, flip: true },
             ],
           },
           {
@@ -2661,7 +2667,7 @@ export default {
         {
           path: "board18-18Test-1.0/18Test-1.0/Tokens.png",
           url: "http://localhost:9000/games/18Test/b18/tokens?print=true",
-          size: { width: 60, height: 1080 },
+          size: { width: 60, height: 1260 },
           omitBackground: true,
         },
         {

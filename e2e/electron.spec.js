@@ -135,7 +135,7 @@ test.describe("the app exports 18Test", () => {
     const box = path.join(dir, "board18-18test-1.0");
     expect(png(path.join(box, "18test-1.0/Tokens.png"))).toEqual({
       width: 60,
-      height: 1080,
+      height: 1260,
       pixelsPerMeter: null,
     });
     expect(

@@ -140,7 +140,7 @@ export const expected = {
     images: {
       "Map.png": [950, 420],
       "Market.png": [1336, 995],
-      "Tokens.png": [60, 1080],
+      "Tokens.png": [60, 1260],
       "Yellow.png": [1350, 900],
     },
   },

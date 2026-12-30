@@ -1,0 +1,6 @@
+<svg width="48" height="48" viewBox="-12.5 -12.5 25 25">
+  <g class="color-main color-gold color-stroke-black" fill="#d9a500" stroke="#000" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m-10 6 2-7H4l2 7zm2-7 4-4H8L4-1z"/>
+    <path d="m4-1 4-4 2 7-4 4z"/>
+  </g>
+</svg>
