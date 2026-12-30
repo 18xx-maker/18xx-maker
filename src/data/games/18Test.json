@@ -38,7 +38,13 @@
     { "icon": "cactus" },
     { "icon": "water" },
     { "icon": "river" },
-    { "icon": "mountain" }
+    { "icon": "mountain" },
+    { "icon": "gold" },
+    { "icon": "gold-stack" },
+    { "icon": "gold-nugget" },
+    { "icon": "diamond" },
+    { "icon": "diamond-simple" },
+    { "icon": "diamond-trio" }
   ],
   "bank": 12345,
   "players": [

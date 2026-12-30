@@ -105,7 +105,7 @@ test.describe("maker export 18Test", () => {
     );
     expect(png(path.join(box, "18test-1.0/Tokens.png"))).toEqual({
       width: 60,
-      height: 1080,
+      height: 1260,
       pixelsPerMeter: null,
     });
     expect(

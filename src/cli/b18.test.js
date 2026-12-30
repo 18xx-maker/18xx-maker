@@ -135,8 +135,8 @@ describe("b18", () => {
     it("makes token trays for every company and extra token", () => {
       const btok = json.tray.find((tray) => tray.type === "btok");
       const mtok = json.tray.find((tray) => tray.type === "mtok");
-      // 20 companies with one token each, then the 16 extra tokens
-      expect(btok.token).toHaveLength(36);
+      // 20 companies with one token each, then the 22 extra tokens
+      expect(btok.token).toHaveLength(42);
       expect(btok.token[0]).toEqual({ dups: 1, flip: true });
       expect(btok.token[20]).toEqual({ dups: 1, flip: true });
       expect(mtok.token).toHaveLength(20);
@@ -170,7 +170,7 @@ describe("b18", () => {
       // Tokens are 30 pixels for each company and extra token
       expect(shots[2].size).toEqual({
         width: 60,
-        height: 30 * 36,
+        height: 30 * 42,
         deviceScaleFactor: 1,
         mobile: false,
       });
